@@ -60,12 +60,11 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 .bubble svg{width:36%;height:34%}
 .bubble:active{opacity:.8}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
-.spark{position:absolute;left:0;top:0;font-size:var(--s);color:var(--c);animation:burst .7s ease-out forwards;will-change:transform,opacity}
+.spark{position:absolute;left:0;top:0;will-change:transform,opacity}
 .flight{position:absolute;left:0;top:0;width:64px;height:64px;will-change:transform,opacity}
 @keyframes float{50%{transform:translateY(-13px) rotate(3deg)}}
 @keyframes arrive{from{transform:translateY(50px) scale(.35);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes shell{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),35px) rotate(var(--rot));opacity:0}}
-@keyframes burst{from{transform:translate3d(var(--x),var(--y),0) scale(.55);opacity:1}to{transform:translate3d(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy)),0) rotate(var(--r)) scale(.25);opacity:0}}
 @media (orientation:landscape) and (max-height:650px){.goal{font-size:38px;min-height:54px;padding:3px 14px}.goal svg{width:42px;height:42px}#rexArea{width:min(56vw,67vh)}#eggButton{width:min(48vw,48vh)}nav button{height:80px}}
 @media (prefers-reduced-motion:reduce){#start{animation:none}.hatchling{animation:none}}
 </style>
@@ -195,7 +194,7 @@ let lastTouch=0;
 document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouch<300)block(e);lastTouch=now},{passive:false});
 function bind(el,fn,start=false){
  // Safari chỉ cấp transient activation cho touch pointerup; game dùng pointerdown.
- el.addEventListener(start?'pointerup':'pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;fn(e)});
+ el.addEventListener(start?'pointerup':'pointerdown',e=>{if((start&&!e.isPrimary)||e.button!==0)return;fn(e)});
  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();fn(e)}});
 }
 
@@ -210,32 +209,35 @@ function silentWav(){
 }
 $('silent').src=silentWav();
 let ctx=null,master=null,noise=null,started=false;
-const synth=window.speechSynthesis;let voices=[],currentSpeech=null;
-function refreshVoices(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
-refreshVoices();try{if(synth)synth.addEventListener('voiceschanged',refreshVoices)}catch(e){}
+const synth=window.speechSynthesis;
+let voices=[],cachedVoice=null,currentSpeech=null,speechTimer=0;
 function germanVoice(){
- if(!voices.length)refreshVoices();
  const de=voices.filter(v=>v.lang.replace('_','-').toLowerCase()==='de-de');
  const score=v=>(/anna|helena/i.test(v.name)?100:0)+(/enhanced|premium|erweitert/i.test(v.name)?20:0)+(v.localService?10:0);
  const preferred=de.filter(v=>/anna|helena|female|weiblich/i.test(v.name)).sort((a,b)=>score(b)-score(a));
  return preferred[0]||de[0]||null;
 }
-// TTS: callback chỉ thuộc lượt/game hiện tại; fallback nếu Safari không báo onend.
-function speak(text,onDone,pitch=1.15){
- const e=epoch;let u=null,timeout=0,finished=false;
- const finish=()=>{if(finished||e!==epoch)return;finished=true;cancelLater(timeout);if(currentSpeech===u)currentSpeech=null;if(onDone)onDone()};
+function refreshVoices(){try{voices=synth?synth.getVoices():[];cachedVoice=germanVoice()}catch(e){voices=[];cachedVoice=null}}
+refreshVoices();try{if(synth)synth.addEventListener('voiceschanged',refreshVoices)}catch(e){}
+// TTS chỉ là phản hồi: lượt mới thay thế câu cũ, tuyệt đối không khóa game.
+function speak(text,pitch=1.15){
  try{
-  if(!synth||!window.SpeechSynthesisUtterance){finish();return}
-  currentSpeech=null;synth.cancel();
-  u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.85;u.pitch=pitch;u.volume=1;
-  const voice=germanVoice();if(voice)u.voice=voice;currentSpeech=u;
-  u.onend=u.onerror=()=>{if(currentSpeech===u)finish()};
-  if(onDone)timeout=later(()=>{if(currentSpeech===u){currentSpeech=null;try{synth.cancel()}catch(e){}finish()}},2500);
-  synth.speak(u);
- }catch(e){finish()}
+  if(!synth||!window.SpeechSynthesisUtterance)return;
+  const waiting=!!speechTimer;cancelLater(speechTimer);speechTimer=0;
+  currentSpeech=null;
+  const active=synth.speaking||synth.pending;
+  if(active)synth.cancel();
+  if(!voices.length)refreshVoices();
+  const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.85;u.pitch=pitch;u.volume=1;
+  if(cachedVoice)u.voice=cachedVoice;currentSpeech=u;
+  u.onend=u.onerror=()=>{if(currentSpeech===u)currentSpeech=null};
+  const play=()=>{speechTimer=0;if(currentSpeech!==u)return;try{synth.speak(u)}catch(e){if(currentSpeech===u)currentSpeech=null}};
+  // Safari có thể bỏ câu nếu speak ngay sau cancel; chỉ giữ câu mới nhất.
+  if(active||waiting)speechTimer=later(play,20);else play();
+ }catch(e){currentSpeech=null}
 }
-function stopSpeech(){currentSpeech=null;try{if(synth)synth.cancel()}catch(e){}}
-function speakNumber(n,done,final=false,pitch=1.15){speak(words[n]+'!',()=>later(done,final?1500:850),pitch)}
+function stopSpeech(){cancelLater(speechTimer);speechTimer=0;currentSpeech=null;try{if(synth&&(synth.speaking||synth.pending))synth.cancel()}catch(e){}}
+
 function resumeAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
@@ -246,23 +248,32 @@ function resumeAudio(){
    noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);
    const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
    // Mồi AudioContext đồng bộ ngay trong gesture đầu tiên.
-   const primer=ctx.createBufferSource();primer.buffer=ctx.createBuffer(1,1,ctx.sampleRate);primer.connect(master);primer.start();
+   const primer=ctx.createBufferSource();primer.buffer=ctx.createBuffer(1,1,ctx.sampleRate);primer.connect(master);trackSound(primer,[]);primer.start();
   }
   if(ctx&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume().catch(()=>{});
   if($('silent').paused){const p=$('silent').play();if(p)p.catch(()=>{})}
  }catch(e){}
 }
-const soundNodes=new Set();
-function trackSound(node){soundNodes.add(node);node.onended=()=>soundNodes.delete(node)}
-function stopSounds(){for(const node of soundNodes){try{node.stop()}catch(e){}}soundNodes.clear()}
+// 24 AudioNode tối đa, gồm master + compressor và các nhóm nguồn/gain/filter.
+const soundNodes=new Map();
+let liveAudioNodes=0;
+function releaseSound(node,stop=false){
+ const group=soundNodes.get(node);if(!group)return;
+ soundNodes.delete(node);liveAudioNodes-=1+group.length;
+ if(stop){try{node.stop()}catch(e){}}
+ for(const part of [node,...group]){try{part.disconnect()}catch(e){}}
+}
+function reserveSound(cost){while(liveAudioNodes+cost+2>24&&soundNodes.size)releaseSound(soundNodes.keys().next().value,true)}
+function trackSound(node,group){soundNodes.set(node,group);liveAudioNodes+=1+group.length;node.onended=()=>releaseSound(node)}
+function stopSounds(){for(const node of [...soundNodes.keys()])releaseSound(node,true)}
 
 function tone(f,to,d,amp=.24,type='sine',delay=0){
- if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
+ if(!ctx||ctx.state!=='running')return;reserveSound(2);const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);
- g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);trackSound(o);o.start(t);o.stop(t+d+.015);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);trackSound(o,[g]);o.start(t);o.stop(t+d+.015);
 }
 function crackle(freq,d=.075,delay=0){
- if(!ctx||ctx.state!=='running'||!noise)return;const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);trackSound(s);s.start(t);s.stop(t+d);
+ if(!ctx||ctx.state!=='running'||!noise)return;reserveSound(3);const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);trackSound(s,[f,g]);s.start(t);s.stop(t+d);
 }
 function sound(name){
  const e=epoch;
@@ -283,15 +294,31 @@ function sound(name){
 // Thử khôi phục âm thanh trong thao tác thật sau khi app quay lại foreground.
 document.addEventListener('pointerup',()=>{if(started)resumeAudio()});
 
-// Hiệu ứng: trần 24 spark + 6 bóng + tối đa 1 món bay; dọn DOM sau animation.
+// Hiệu ứng: pool 24 spark + 6 bóng + tối đa 3 món bay; không vượt trần 40.
 let animations=new WeakMap();
 function motion(el,frames,duration){try{const old=animations.get(el);if(old)old.cancel();const a=el.animate(frames,{duration,easing:'ease-out'});animations.set(el,a);return a}catch(e){return null}}
 function bounce(el){motion(el,[{transform:'scale(1)'},{transform:'scale(.89) rotate(-5deg)'},{transform:'scale(1.06) rotate(3deg)'},{transform:'scale(1)'}],240)}
 function center(el){const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
-function burst(x,y,n=9,glyphs=['♥','✦','★','●'],colors=['#FF69B4','#FF8DA1','#bd80d2','#e1b54c']){
- const layer=$('fx');n=Math.min(n,Math.max(0,24-layer.querySelectorAll('.spark').length));
- for(let i=0;i<n;i++){const p=document.createElement('span');p.className='spark';p.textContent=pick(glyphs);const a=rand(0,Math.PI*2),r=rand(45,155);for(const [k,v] of Object.entries({x:x+'px',y:y+'px',dx:Math.cos(a)*r+'px',dy:Math.sin(a)*r+'px',r:rand(-180,180)+'deg',s:rand(16,31)+'px',c:pick(colors)}))p.style.setProperty('--'+k,v);layer.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});later(()=>p.remove(),850)}
+const sparkPool=[],activeSparks=new Map();let liveSparks=0;
+function releaseSpark(p){
+ const timer=activeSparks.get(p);if(timer===undefined)return;
+ cancelLater(timer);activeSparks.delete(p);liveSparks--;
+ const a=animations.get(p);if(a)a.cancel();p.remove();sparkPool.push(p);
 }
+function clearSparks(){for(const p of [...activeSparks.keys()])releaseSpark(p)}
+function burst(x,y,n=9,glyphs=['♥','✦','★','●'],colors=['#FF69B4','#FF8DA1','#bd80d2','#e1b54c']){
+ const layer=$('fx');n=Math.min(n,24);
+ while(liveSparks+n>24)releaseSpark(activeSparks.keys().next().value);
+ for(let i=0;i<n;i++){
+  const p=sparkPool.pop()||document.createElement('span');p.className='spark';p.textContent=pick(glyphs);
+  const a=rand(0,Math.PI*2),r=rand(45,155),dx=Math.cos(a)*r,dy=Math.sin(a)*r;
+  p.style.fontSize=rand(16,31)+'px';p.style.color=pick(colors);
+  layer.append(p);
+  motion(p,[{transform:`translate3d(${x}px,${y}px,0) scale(.55)`,opacity:1},{transform:`translate3d(${x+dx}px,${y+dy}px,0) rotate(${rand(-180,180)}deg) scale(.25)`,opacity:0}],700);
+  activeSparks.set(p,later(()=>releaseSpark(p),700));liveSparks++;
+ }
+}
+
 let game='egg',epoch=0,timers=new Set();
 function later(fn,ms){const e=epoch,id=setTimeout(()=>{timers.delete(id);if(e===epoch)fn()},ms);timers.add(id);return id}
 function cancelLater(id){if(id){clearTimeout(id);timers.delete(id)}}
@@ -301,7 +328,8 @@ function praise(){lastPraise=pick(praises.filter(p=>p!==lastPraise));return last
 const pinks=['#FF69B4','#FF8DA1','#E0BBE4'];
 function idleHint(){
  idleTimer=0;if(!started||idleCount>=2)return;
- if(document.hidden||(game==='egg'&&eggBusy)||(game==='feed'&&feedBusy)||(game==='bubble'&&bubbleBusy)||currentSpeech){idleTimer=later(idleHint,1000);return}
+ if(currentSpeech&&!speechTimer&&synth&&!synth.speaking&&!synth.pending)currentSpeech=null;
+ if(document.hidden||currentSpeech){idleTimer=later(idleHint,1000);return}
  idleCount++;
  if(game==='egg'){bounce($('eggButton'));speak('Tippe auf das Ei!')}
  if(game==='feed'){bounce($('rexArt'));speak('Dino hat Hunger!')}
@@ -322,24 +350,24 @@ function armGameHints(){
  },180000);
 }
 document.addEventListener('pointerdown',e=>{
- if(!started||!e.isPrimary||e.button!==0)return;
+ if(!started||e.button!==0)return;
  resetIdle();
- if(!e.target.closest('button')){burst(e.clientX,e.clientY,Math.floor(rand(3,6)),['♥','✦','★'],pinks);sound('pling')}
+ if(!e.target.closest('button')&&!(game==='egg'&&e.target.closest('#eggArea')&&$('eggButton').hidden)){burst(e.clientX,e.clientY,Math.floor(rand(3,5)),['♥','✦','★'],pinks);sound('pling')}
 },{capture:true});
 document.addEventListener('keydown',e=>{if(started&&(e.key==='Enter'||e.key===' ')&&!e.repeat)resetIdle()},{capture:true});
 function switchGame(next){
  for(const el of [$('eggButton'),$('rexArt'),$('jaw'),$('feedGoal'),...all('nav button'),...all('#foods button')]){const a=animations.get(el);if(a)a.cancel()}
  epoch++;for(const id of timers)clearTimeout(id);timers.clear();idleTimer=0;
- stopBubbles();stopSpeech();stopSounds();$('fx').replaceChildren();$('hatch').replaceChildren();
+ stopBubbles();stopSpeech();stopSounds();clearSparks();clearFlights();feedResetTimer=0;clearFeedRewards();$('fx').replaceChildren();$('hatch').replaceChildren();
  game=next;for(const name of ['egg','feed','bubble'])$(name+'Game').hidden=name!==next;
  all('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===next)));
- if(next==='egg')newEgg();if(next==='feed')newFeed();if(next==='bubble'){bubbleBusy=false;popTimes=[];startBubbles()}
+ if(next==='egg')newEgg();if(next==='feed')newFeed();if(next==='bubble'){popTimes=[];startBubbles()}
  armGameHints();
 }
 all('nav button').forEach(b=>bind(b,()=>{if(game!==b.dataset.game)switchGame(b.dataset.game)}));
 
 // Game 1: luyện đếm 1–5, khớp số lượng Dino thực tế với câu khen.
-let eggTarget=1,eggCount=0,eggRound=0,eggBusy=false,goldEgg=false,eggPalette=null;
+let eggTarget=1,eggCount=0,eggRound=0,goldEgg=false,eggPalette=null;
 const eggPalettes=[
  ['#ff9fc6','#ff69b4','#ffe4ec',0],
  ['#e0bbe4','#c69bda','#f7e5ff',1],
@@ -349,15 +377,15 @@ const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f67
 function newEgg(){
  eggTarget=eggRound%5+1;goldEgg=(eggRound+1)%5===0;
  eggPalette=goldEgg?['#ffd66b','#e8a82d','#fff3b0',1]:eggPalettes[eggRound%eggPalettes.length];eggRound++;
- eggCount=0;eggBusy=false;$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
+ eggCount=0;$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
  for(const [i,key] of ['--egg-main','--egg-spots','--egg-light','--egg-extra'].entries())$('eggButton').style.setProperty(key,eggPalette[i]);
  all('.crack').forEach(c=>c.classList.remove('show'));$('dots').replaceChildren();
  for(let i=0;i<eggTarget;i++){const d=document.createElement('span');d.className='dot';$('dots').append(d)}
 }
 function hitEgg(){
- if(game!=='egg'||eggBusy)return;eggBusy=true;
+ if(game!=='egg'||eggCount>=eggTarget)return;
  eggCount++;bounce($('eggButton'));sound('crack');all('.crack')[eggCount-1].classList.add('show');$('dots').children[eggCount-1].classList.add('done');const p=center($('eggButton'));burst(p.x,p.y);
- if(eggCount<eggTarget){speakNumber(eggCount,()=>{eggBusy=false});return}
+ if(eggCount<eggTarget){speak(words[eggCount]+'!');return}
  $('eggButton').hidden=true;$('hatch').hidden=false;
  for(let i=0;i<eggTarget;i++){
   const d=document.createElement('div');d.className='hatchling';
@@ -372,27 +400,39 @@ function hitEgg(){
   $('hatch').append(d);later(()=>d.remove(),700);
  }
  sound('roar');burst(p.x,p.y,15);
- speakNumber(eggCount,()=>{
-  sound(goldEgg?'gold':'win');
-  speak(praise()+' '+(eggTarget===1?'Ein pinker Dino!':words[eggTarget]+' pinke Dinos!'),()=>later(newEgg,2500));
- },true);
+ later(()=>sound(goldEgg?'gold':'win'),280);
+ speak(words[eggCount]+'! '+praise()+' '+(eggTarget===1?'Ein pinker Dino!':words[eggTarget]+' pinke Dinos!'));
+ later(newEgg,2500);
 }
 bind($('eggButton'),hitEgg);
+// Trong 2,5 giây nở trứng, mọi chạm vùng trứng đều chơi cùng Dino con.
+$('eggArea').addEventListener('pointerdown',e=>{
+ if(game!=='egg'||!$('eggButton').hidden||e.target.closest('button')||e.button!==0)return;
+ const dinos=all('#hatch .hatchling');const d=e.target.closest('.hatchling')||pick(dinos);if(d)bounce(d);
+ burst(e.clientX,e.clientY,4,['♥','✦','★'],pinks);sound('pling');
+});
 
 // Game 2: mọi món đều tính, đếm 1–5; thưởng sau mỗi 3 lượt hoàn thành.
-let feedTarget=1,feedCount=0,feedRound=0,feedBusy=false,feedCompleted=0;
+let feedTarget=1,feedCount=0,feedRound=0,feedCompleted=0,feedResetTimer=0;
+const feedRewardTimers=new Set();
+function clearFeedRewards(){for(const id of feedRewardTimers)cancelLater(id);feedRewardTimers.clear()}
+function feedRewardLater(fn,ms){const id=later(()=>{feedRewardTimers.delete(id);fn()},ms);feedRewardTimers.add(id)}
 function newFeed(){
- feedTarget=feedRound%5+1;feedRound++;feedCount=0;feedBusy=false;
+ cancelLater(feedResetTimer);feedResetTimer=0;clearFeedRewards();
+ feedTarget=feedRound%5+1;feedRound++;feedCount=0;
  $('feedTarget').textContent=feedTarget;$('feedProgress').textContent='0/'+feedTarget;
 }
 
 function mouthPoint(){
  const a=$('rexArt'),m=a.getScreenCTM();if(!m)return center($('mouth'));const p=a.createSVGPoint();p.x=256;p.y=120;const q=p.matrixTransform(m);return {x:q.x,y:q.y}
 }
+const flights=new Set();
+function clearFlights(){for(const d of flights){const a=animations.get(d);if(a)a.cancel();d.remove()}flights.clear()}
 function flyFood(button,kind){
- const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=svg(kind,'0 0 100 100');$('fx').append(d);
+ if(flights.size>=3)return;
+ const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=svg(kind,'0 0 100 100');$('fx').append(d);flights.add(d);
  const point=(p,s=1)=>`translate3d(${p.x-32}px,${p.y-32}px,0) scale(${s})`;
- motion(d,[{transform:point(from),opacity:1},{transform:point(to,.25),opacity:.65}],210);later(()=>d.remove(),215);
+ motion(d,[{transform:point(from),opacity:1},{transform:point(to,.25),opacity:.65}],210);later(()=>{d.remove();flights.delete(d)},215);
 }
 function dance(duration){
  motion($('rexArt'),[{transform:'rotate(0)'},{transform:'translateY(-14px) rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'translateY(-10px) rotate(-5deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],duration);
@@ -407,28 +447,26 @@ function foodReaction(kind){
 function finishFeed(kind){
  feedCompleted++;const reward=feedCompleted%3===0;
  const p=mouthPoint();dance(reward?4000:900);sound(reward?'party':'win');burst(p.x,p.y,18);
- if(reward){for(const ms of [900,1800,2700,3400])later(()=>{const q=mouthPoint();burst(q.x,q.y,18)},ms)}
- speak((kind==='berry'?'Mmmh! ':'')+praise()+' Lecker! Dankeschön!');
- later(newFeed,reward?4000:2500);
+ if(reward){for(const ms of [900,1800,2700,3400])feedRewardLater(()=>{const q=mouthPoint();burst(q.x,q.y,18)},ms)}
+ speak(words[feedCount]+'! '+(kind==='berry'?'Mmmh! ':'')+praise()+' Lecker! Dankeschön!');
+ feedResetTimer=later(newFeed,reward?4000:2500);
 }
 function feed(button){
- if(game!=='feed'||feedBusy)return;
- const kind=button.dataset.food;bounce(button);feedBusy=true;feedCount++;
+ if(game!=='feed')return;
+ // Nếu bé muốn ăn tiếp trong màn thưởng, bắt đầu lượt mới ngay, không bỏ chạm.
+ if(feedCount>=feedTarget)newFeed();
+ const kind=button.dataset.food;bounce(button);feedCount++;
  $('feedProgress').textContent=feedCount+'/'+feedTarget;flyFood(button,kind);
- const final=feedCount===feedTarget;
- later(()=>foodReaction(kind),215);
- speakNumber(feedCount,()=>{
-  if(final){finishFeed(kind);return}
-  if(kind==='berry'){speak('Mmmh!',()=>{feedBusy=false});return}
-  feedBusy=false;
- },final);
+ foodReaction(kind);
+ if(feedCount===feedTarget)finishFeed(kind);
+ else speak(words[feedCount]+'!'+(kind==='berry'?' Mmmh!':''));
 }
 
 all('#foods button').forEach(b=>bind(b,()=>feed(b)));
 
 // Game 3: làn riêng tránh chồng bóng, một vòng requestAnimationFrame duy nhất.
 let balls=[],raf=0,prev=0,spawnClock=0,sequence=[],lanes=6,ballSize=100,ballWidth=0;
-let popped=0,goldPending=false,bubbleBusy=false,popTimes=[];
+let popped=0,goldPending=false,popTimes=[];
 function nextNumber(){if(!sequence.length){sequence=Array.from({length:10},(_,i)=>i+1);for(let i=9;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}}return sequence.pop()}
 function layoutBubbles(){const w=ballWidth=$('bubbles').clientWidth;lanes=Math.min(6,Math.max(1,Math.floor(w/90)));ballSize=Math.max(80,Math.min(142,Math.floor(w/lanes)-10))}
 function placeBall(b){const w=ballWidth,x=(b.lane+.5)*w/lanes-b.size/2;b.el.style.transform=`translate3d(${x}px,${b.y}px,0)`}
@@ -440,17 +478,15 @@ function spawn(y){
  const b={el,lane:pick(free),y,speed:rand(46,72),n,size,golden};balls.push(b);$('bubbles').append(el);placeBall(b);
  bind(el,()=>{
   if(game!=='bubble'||!balls.includes(b))return;
-  if(bubbleBusy){const art=el.querySelector('svg');if(art)bounce(art);return}
-  bubbleBusy=true;const p=center(el);removeBall(b,true);popped++;
+  const p=center(el);removeBall(b,true);popped++;
   if(popped%10===0)goldPending=true;
   const now=Date.now();popTimes=popTimes.filter(t=>now-t<=5000);popTimes.push(now);
   const wow=popTimes.length>=3;if(wow)popTimes=[];
   sound('pop');burst(p.x,p.y,golden?24:12);
   if(golden)sound('gold');
-  speakNumber(n,()=>{
-   if(wow){speak('Wow!',()=>{bubbleBusy=false});return}
-   bubbleBusy=false;
-  },false,golden?1.27:1.15);
+  speak(words[n]+'!'+(wow?' Wow!':''),golden?1.27:1.15);
+  // Bù bóng ngay ở đáy màn hình để bé có thể nổ liên tục, vẫn tối đa 6 bóng.
+  spawn(Math.max(0,$('bubbles').clientHeight-ballSize));
  });
 }
 function removeBall(b,wasPopped=false){if(b.golden&&!wasPopped)goldPending=true;b.el.remove();balls=balls.filter(x=>x!==b)}
