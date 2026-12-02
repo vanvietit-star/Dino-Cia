@@ -54,7 +54,6 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 #mouth{position:absolute;left:71%;top:40%;width:1px;height:1px;pointer-events:none}
 #foods{display:flex;gap:clamp(10px,4vw,28px);justify-content:center;flex:none;padding:2px}
 #foods button{width:clamp(80px,14vw,118px);height:clamp(80px,13vh,112px);border:3px solid #fff;border-radius:26px;background:#fff7fc;padding:8px}
-#foods button.match{border-color:var(--hot);background:var(--cream)}
 #feedProgress{font-size:.53em;opacity:.8;white-space:nowrap}
 #bubbles{position:absolute;inset:0;overflow:hidden}
 .bubble{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;border:4px solid #fff9fc;background:radial-gradient(circle at 27% 23%,#fff9fc 0 7%,transparent 8%),var(--bubble);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:clamp(38px,6.5vh,64px);font-weight:900;line-height:1;will-change:transform}
@@ -76,26 +75,27 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="egg" viewBox="0 0 240 280">
- <path d="M120 15C64 15 24 113 24 179c0 59 39 85 96 85s96-26 96-85C216 113 176 15 120 15Z" fill="#ff9fc6" stroke="#b9508b" stroke-width="6"/>
- <ellipse cx="70" cy="113" rx="17" ry="25" fill="#ff69b4" transform="rotate(24 70 113)"/>
- <ellipse cx="162" cy="77" rx="15" ry="20" fill="#ffe4ec" transform="rotate(-20 162 77)"/>
- <ellipse cx="157" cy="208" rx="30" ry="17" fill="#ff69b4"/>
- <circle cx="68" cy="218" r="11" fill="#ffe4ec"/>
+ <path d="M120 15C64 15 24 113 24 179c0 59 39 85 96 85s96-26 96-85C216 113 176 15 120 15Z" fill="var(--egg-main,#ff9fc6)" stroke="#b9508b" stroke-width="6"/>
+ <ellipse cx="70" cy="113" rx="17" ry="25" fill="var(--egg-spots,#ff69b4)" transform="rotate(24 70 113)"/>
+ <ellipse cx="162" cy="77" rx="15" ry="20" fill="var(--egg-light,#ffe4ec)" transform="rotate(-20 162 77)"/>
+ <ellipse cx="157" cy="208" rx="30" ry="17" fill="var(--egg-spots,#ff69b4)"/>
+ <circle cx="68" cy="218" r="11" fill="var(--egg-light,#ffe4ec)"/>
+ <g opacity="var(--egg-extra,0)" fill="var(--egg-light,#ffe4ec)"><circle cx="115" cy="113" r="8"/><circle cx="177" cy="145" r="12"/><circle cx="83" cy="170" r="7"/></g>
  <path d="M72 75Q86 48 109 40" stroke="#fff4fa" stroke-width="10" stroke-linecap="round" fill="none"/>
 </symbol>
 <symbol id="baby" viewBox="0 0 300 260">
- <path d="M96 165Q38 180 19 126Q13 192 91 208" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <path d="M96 165Q38 180 19 126Q13 192 91 208" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
  <path d="M86 151L76 122 107 136 119 111 139 142" fill="#e0bbe4" stroke="#a84b83" stroke-width="4" stroke-linejoin="round"/>
- <ellipse cx="137" cy="181" rx="68" ry="57" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="137" cy="181" rx="68" ry="57" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
  <ellipse cx="158" cy="194" rx="39" ry="36" fill="#ffe4ec"/>
- <ellipse cx="102" cy="233" rx="33" ry="15" fill="#ff69b4" stroke="#a84b83" stroke-width="4"/>
- <ellipse cx="179" cy="234" rx="35" ry="15" fill="#ff69b4" stroke="#a84b83" stroke-width="4"/>
- <path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="102" cy="233" rx="33" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="#a84b83" stroke-width="4"/>
+ <ellipse cx="179" cy="234" rx="35" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="#a84b83" stroke-width="4"/>
+ <path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
  <ellipse cx="191" cy="80" rx="24" ry="30" fill="white"/><ellipse cx="244" cy="82" rx="19" ry="25" fill="white"/>
  <ellipse cx="198" cy="86" rx="12" ry="17" fill="#58275f"/><ellipse cx="248" cy="87" rx="10" ry="14" fill="#58275f"/>
  <circle cx="202" cy="79" r="5" fill="white"/><circle cx="251" cy="81" r="4" fill="white"/>
- <ellipse cx="163" cy="113" rx="15" ry="9" fill="#ff69b4"/><path d="M208 121Q226 139 247 119" stroke="#58275f" stroke-width="5" stroke-linecap="round" fill="none"/>
- <path d="M165 166Q186 150 194 166Q188 180 173 182" fill="#ff8daf" stroke="#a84b83" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="163" cy="113" rx="15" ry="9" fill="var(--dino-accent,#ff69b4)"/><path d="M208 121Q226 139 247 119" stroke="#58275f" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <path d="M165 166Q186 150 194 166Q188 180 173 182" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5" stroke-linecap="round"/>
 </symbol>
 <symbol id="rex" viewBox="0 0 360 300">
  <path d="M117 197Q50 212 15 150Q8 231 111 244" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
@@ -115,12 +115,12 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <path d="M188 184Q215 163 226 184Q219 201 201 203" fill="#ff8daf" stroke="#a84b83" stroke-width="5" stroke-linecap="round"/>
 </symbol>
 <symbol id="trike" viewBox="0 0 300 260">
- <path d="M100 169Q42 178 17 145Q20 206 103 208" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
- <ellipse cx="137" cy="180" rx="82" ry="55" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
- <rect x="77" y="200" width="37" height="39" rx="15" fill="#ff69b4"/><rect x="166" y="200" width="37" height="39" rx="15" fill="#ff69b4"/>
+ <path d="M100 169Q42 178 17 145Q20 206 103 208" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="137" cy="180" rx="82" ry="55" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <rect x="77" y="200" width="37" height="39" rx="15" fill="var(--dino-accent,#ff69b4)"/><rect x="166" y="200" width="37" height="39" rx="15" fill="var(--dino-accent,#ff69b4)"/>
  <path d="M168 151Q107 139 110 75Q110 24 156 27Q183 4 208 27Q251 16 263 62Q293 92 250 148Z" fill="#e0bbe4" stroke="#a84b83" stroke-width="5"/>
  <path d="M172 82L155 36 190 66M232 80L253 40 251 85" fill="#fff3b0" stroke="#a84b83" stroke-width="4" stroke-linejoin="round"/>
- <ellipse cx="214" cy="128" rx="65" ry="50" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="214" cy="128" rx="65" ry="50" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
  <ellipse cx="185" cy="114" rx="20" ry="25" fill="white"/><ellipse cx="242" cy="114" rx="20" ry="25" fill="white"/>
  <ellipse cx="191" cy="119" rx="10" ry="14" fill="#58275f"/><ellipse cx="248" cy="119" rx="10" ry="14" fill="#58275f"/>
  <circle cx="194" cy="113" r="4" fill="white"/><circle cx="251" cy="113" r="4" fill="white"/>
@@ -165,7 +165,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
    </div>
   </section>
   <section class="game" id="feedGame" hidden>
-   <div class="goal" id="feedGoal"><svg viewBox="0 0 100 100"><use id="foodTargetIcon" href="#berry"/></svg><span id="feedTarget">1</span><span id="feedProgress">0/1</span></div>
+   <div class="goal" id="feedGoal"><span id="feedTarget">1</span><span id="feedProgress">0/1</span></div>
    <div id="rexArea"><svg id="rexArt" viewBox="0 0 360 300"><use href="#rex"/><g id="jaw" opacity="0"><ellipse cx="256" cy="120" rx="54" ry="37" fill="#ff8daf"/><path d="M224 124Q256 144 287 123" fill="none" stroke="#58275f" stroke-width="6" stroke-linecap="round"/></g></svg><span id="mouth"></span></div>
    <div id="foods">
     <button data-food="berry" aria-label="Erdbeere"><svg viewBox="0 0 100 100"><use href="#berry"/></svg></button>
@@ -185,7 +185,7 @@ const all=s=>Array.from(document.querySelectorAll(s));
 const words=['','Eins','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun','Zehn'];
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const foods=['berry','melon','donut'];
+const SFX_VOLUME=.9; // Âm lượng tổng hiệu ứng, chỉnh tại đây.
 const svg=(id,view='0 0 300 260')=>`<svg viewBox="${view}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 // Chặn cuộn, zoom và menu hệ thống trong vùng web app.
@@ -220,33 +220,66 @@ function germanVoice(){
  const preferred=de.filter(v=>/anna|helena|female|weiblich/i.test(v.name)).sort((a,b)=>score(b)-score(a));
  return preferred[0]||de[0]||null;
 }
-function speak(text){
- try{if(!synth||!window.SpeechSynthesisUtterance)return;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.85;u.pitch=1.15;const voice=germanVoice();if(voice)u.voice=voice;currentSpeech=u;synth.speak(u)}catch(e){}
+// TTS: callback chỉ thuộc lượt/game hiện tại; fallback nếu Safari không báo onend.
+function speak(text,onDone,pitch=1.15){
+ const e=epoch;let u=null,timeout=0,finished=false;
+ const finish=()=>{if(finished||e!==epoch)return;finished=true;cancelLater(timeout);if(currentSpeech===u)currentSpeech=null;if(onDone)onDone()};
+ try{
+  if(!synth||!window.SpeechSynthesisUtterance){finish();return}
+  currentSpeech=null;synth.cancel();
+  u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.85;u.pitch=pitch;u.volume=1;
+  const voice=germanVoice();if(voice)u.voice=voice;currentSpeech=u;
+  u.onend=u.onerror=()=>{if(currentSpeech===u)finish()};
+  if(onDone)timeout=later(()=>{if(currentSpeech===u){currentSpeech=null;try{synth.cancel()}catch(e){}finish()}},2500);
+  synth.speak(u);
+ }catch(e){finish()}
 }
-function stopSpeech(){try{if(synth)synth.cancel()}catch(e){}currentSpeech=null}
+function stopSpeech(){currentSpeech=null;try{if(synth)synth.cancel()}catch(e){}}
+function speakNumber(n,done,final=false,pitch=1.15){speak(words[n]+'!',()=>later(done,final?1500:850),pitch)}
 function resumeAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
-  if(!ctx&&AC){ctx=new AC();master=ctx.createGain();master.gain.value=.24;master.connect(ctx.destination);noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
-  if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+  if(!ctx&&AC){
+   ctx=new AC();master=ctx.createGain();master.gain.value=SFX_VOLUME;
+   const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-18;compressor.ratio.value=6;compressor.attack.value=.003;compressor.release.value=.2;
+   master.connect(compressor);compressor.connect(ctx.destination);
+   noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);
+   const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+   // Mồi AudioContext đồng bộ ngay trong gesture đầu tiên.
+   const primer=ctx.createBufferSource();primer.buffer=ctx.createBuffer(1,1,ctx.sampleRate);primer.connect(master);primer.start();
+  }
+  if(ctx&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume().catch(()=>{});
   if($('silent').paused){const p=$('silent').play();if(p)p.catch(()=>{})}
  }catch(e){}
 }
+const soundNodes=new Set();
+function trackSound(node){soundNodes.add(node);node.onended=()=>soundNodes.delete(node)}
+function stopSounds(){for(const node of soundNodes){try{node.stop()}catch(e){}}soundNodes.clear()}
+
 function tone(f,to,d,amp=.24,type='sine',delay=0){
  if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain();
  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);
- g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.015);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);trackSound(o);o.start(t);o.stop(t+d+.015);
 }
 function crackle(freq,d=.075,delay=0){
- if(!ctx||ctx.state!=='running'||!noise)return;const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.30,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d);
+ if(!ctx||ctx.state!=='running'||!noise)return;const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);trackSound(s);s.start(t);s.stop(t+d);
 }
-function sound(name){try{
- if(name==='pop')tone(520,115,.13,.36,'sine');
- if(name==='crack'){crackle(1700);tone(180,90,.09,.19,'triangle')}
- if(name==='chew'){for(let i=0;i<3;i++){crackle(650+i*220,.065,i*.085);tone(210,110,.07,.15,'triangle',i*.085)}}
- if(name==='roar'){tone(135,230,.16,.28,'triangle');tone(230,85,.28,.25,'triangle',.15)}
- if(name==='win')[523,659,784,1047].forEach((f,i)=>tone(f,f,.19,.16,'sine',i*.105));
-}catch(e){}}
+function sound(name){
+ const e=epoch;
+ const play=()=>{if(e!==epoch||!ctx||ctx.state!=='running')return;try{
+  if(name==='pop')tone(520,115,.13,.8,'sine');
+  if(name==='crack'){crackle(1700);tone(180,90,.09,.43,'triangle')}
+  if(name==='chew'){for(let i=0;i<3;i++){crackle(650+i*220,.065,i*.085);tone(210,110,.07,.34,'triangle',i*.085)}}
+  if(name==='roar'){const p=rand(.8,1.3);tone(135*p,230*p,.16,.60,'triangle');tone(230*p,85*p,.28,.55,'triangle',.15)}
+  if(name==='win')[523,659,784,1047].forEach((f,i)=>tone(f,f,.19,.36,'sine',i*.105));
+  if(name==='pling')tone(900,1250,.12,.13,'sine');
+  if(name==='burp'){tone(145,75,.22,.38,'triangle');crackle(230,.12)}
+  if(name==='gold')[523,784,1047,1319,1568].forEach((f,i)=>tone(f,f,.23,.32,'sine',i*.13));
+  if(name==='party')[523,659,784,659,784,1047,784,1047,1319,1047,1568].forEach((f,i)=>tone(f,f,.24,.31,'sine',i*.24));
+ }catch(e){}};
+ try{if(!ctx)return;if(ctx.state==='running')play();else if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().then(play).catch(()=>{})}catch(e){}
+}
+
 // Thử khôi phục âm thanh trong thao tác thật sau khi app quay lại foreground.
 document.addEventListener('pointerup',()=>{if(started)resumeAudio()});
 
@@ -255,86 +288,183 @@ let animations=new WeakMap();
 function motion(el,frames,duration){try{const old=animations.get(el);if(old)old.cancel();const a=el.animate(frames,{duration,easing:'ease-out'});animations.set(el,a);return a}catch(e){return null}}
 function bounce(el){motion(el,[{transform:'scale(1)'},{transform:'scale(.89) rotate(-5deg)'},{transform:'scale(1.06) rotate(3deg)'},{transform:'scale(1)'}],240)}
 function center(el){const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
-function burst(x,y,n=9){
+function burst(x,y,n=9,glyphs=['♥','✦','★','●'],colors=['#FF69B4','#FF8DA1','#bd80d2','#e1b54c']){
  const layer=$('fx');n=Math.min(n,Math.max(0,24-layer.querySelectorAll('.spark').length));
- for(let i=0;i<n;i++){const p=document.createElement('span');p.className='spark';p.textContent=pick(['♥','✦','★','●']);const a=rand(0,Math.PI*2),r=rand(45,155);for(const [k,v] of Object.entries({x:x+'px',y:y+'px',dx:Math.cos(a)*r+'px',dy:Math.sin(a)*r+'px',r:rand(-180,180)+'deg',s:rand(16,31)+'px',c:pick(['#FF69B4','#FF8DA1','#bd80d2','#e1b54c'])}))p.style.setProperty('--'+k,v);layer.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});setTimeout(()=>p.remove(),850)}
+ for(let i=0;i<n;i++){const p=document.createElement('span');p.className='spark';p.textContent=pick(glyphs);const a=rand(0,Math.PI*2),r=rand(45,155);for(const [k,v] of Object.entries({x:x+'px',y:y+'px',dx:Math.cos(a)*r+'px',dy:Math.sin(a)*r+'px',r:rand(-180,180)+'deg',s:rand(16,31)+'px',c:pick(colors)}))p.style.setProperty('--'+k,v);layer.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});later(()=>p.remove(),850)}
 }
 let game='egg',epoch=0,timers=new Set();
-function later(fn,ms){const e=epoch,id=setTimeout(()=>{timers.delete(id);if(e===epoch)fn()},ms);timers.add(id)}
+function later(fn,ms){const e=epoch,id=setTimeout(()=>{timers.delete(id);if(e===epoch)fn()},ms);timers.add(id);return id}
+function cancelLater(id){if(id){clearTimeout(id);timers.delete(id)}}
+let idleTimer=0,idleCount=0,lastPraise='';
+const praises=['Super!','Toll!','Prima!','Bravo!','Klasse!','Wunderbar!'];
+function praise(){lastPraise=pick(praises.filter(p=>p!==lastPraise));return lastPraise}
+const pinks=['#FF69B4','#FF8DA1','#E0BBE4'];
+function idleHint(){
+ idleTimer=0;if(!started||idleCount>=2)return;
+ if(document.hidden||(game==='egg'&&eggBusy)||(game==='feed'&&feedBusy)||(game==='bubble'&&bubbleBusy)||currentSpeech){idleTimer=later(idleHint,1000);return}
+ idleCount++;
+ if(game==='egg'){bounce($('eggButton'));speak('Tippe auf das Ei!')}
+ if(game==='feed'){bounce($('rexArt'));speak('Dino hat Hunger!')}
+ if(game==='bubble'){
+  // Không ghi đè transform định vị của bong bóng.
+  const b=balls.find(b=>b.y>=0&&b.y+b.size<=$('bubbles').clientHeight);
+  if(b){const art=b.el.querySelector('svg');if(art)bounce(art)}
+  speak('Platz die Blasen!');
+ }
+ if(idleCount<2)idleTimer=later(idleHint,8000);
+}
+function resetIdle(){cancelLater(idleTimer);idleCount=0;idleTimer=later(idleHint,8000)}
+function armGameHints(){
+ resetIdle();later(()=>{
+  const order=['egg','feed','bubble'],next=order[(order.indexOf(game)+1)%order.length];
+  const button=all('nav button').find(b=>b.dataset.game===next);
+  if(button)motion(button,[{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],850);
+ },180000);
+}
+document.addEventListener('pointerdown',e=>{
+ if(!started||!e.isPrimary||e.button!==0)return;
+ resetIdle();
+ if(!e.target.closest('button')){burst(e.clientX,e.clientY,Math.floor(rand(3,6)),['♥','✦','★'],pinks);sound('pling')}
+},{capture:true});
+document.addEventListener('keydown',e=>{if(started&&(e.key==='Enter'||e.key===' ')&&!e.repeat)resetIdle()},{capture:true});
 function switchGame(next){
- for(const el of [$('eggButton'),$('rexArt'),$('jaw'),$('feedGoal')]){const a=animations.get(el);if(a)a.cancel()}
- epoch++;for(const id of timers)clearTimeout(id);timers.clear();stopBubbles();stopSpeech();$('fx').replaceChildren();
+ for(const el of [$('eggButton'),$('rexArt'),$('jaw'),$('feedGoal'),...all('nav button'),...all('#foods button')]){const a=animations.get(el);if(a)a.cancel()}
+ epoch++;for(const id of timers)clearTimeout(id);timers.clear();idleTimer=0;
+ stopBubbles();stopSpeech();stopSounds();$('fx').replaceChildren();$('hatch').replaceChildren();
  game=next;for(const name of ['egg','feed','bubble'])$(name+'Game').hidden=name!==next;
  all('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===next)));
- if(next==='egg')newEgg();if(next==='feed')newFeed();if(next==='bubble')startBubbles();
+ if(next==='egg')newEgg();if(next==='feed')newFeed();if(next==='bubble'){bubbleBusy=false;popTimes=[];startBubbles()}
+ armGameHints();
 }
 all('nav button').forEach(b=>bind(b,()=>{if(game!==b.dataset.game)switchGame(b.dataset.game)}));
 
 // Game 1: luyện đếm 1–5, khớp số lượng Dino thực tế với câu khen.
-let eggTarget=1,eggCount=0,eggRound=0,eggBusy=false;
+let eggTarget=1,eggCount=0,eggRound=0,eggBusy=false,goldEgg=false,eggPalette=null;
+const eggPalettes=[
+ ['#ff9fc6','#ff69b4','#ffe4ec',0],
+ ['#e0bbe4','#c69bda','#f7e5ff',1],
+ ['#fff3b0','#f2d879','#fff9de',1]
+];
+const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f678ad']];
 function newEgg(){
- eggTarget=eggRound++%5+1;eggCount=0;eggBusy=false;$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
+ eggTarget=eggRound%5+1;goldEgg=(eggRound+1)%5===0;
+ eggPalette=goldEgg?['#ffd66b','#e8a82d','#fff3b0',1]:eggPalettes[eggRound%eggPalettes.length];eggRound++;
+ eggCount=0;eggBusy=false;$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
+ for(const [i,key] of ['--egg-main','--egg-spots','--egg-light','--egg-extra'].entries())$('eggButton').style.setProperty(key,eggPalette[i]);
  all('.crack').forEach(c=>c.classList.remove('show'));$('dots').replaceChildren();
  for(let i=0;i<eggTarget;i++){const d=document.createElement('span');d.className='dot';$('dots').append(d)}
 }
 function hitEgg(){
- if(game!=='egg'||eggBusy)return;eggCount++;bounce($('eggButton'));sound('crack');all('.crack')[eggCount-1].classList.add('show');$('dots').children[eggCount-1].classList.add('done');const p=center($('eggButton'));burst(p.x,p.y);
- if(eggCount<eggTarget){speak(words[eggCount]+'!');return}
- eggBusy=true;$('eggButton').hidden=true;$('hatch').hidden=false;
- for(let i=0;i<eggTarget;i++){const d=document.createElement('div');d.className='hatchling';d.innerHTML=svg(i%2?'trike':'baby');d.style.animationDelay=i*35+'ms';$('hatch').append(d)}
- for(const side of ['left','right']){const d=document.createElement('div');d.className='shell '+side;d.innerHTML='<svg viewBox="0 0 120 100"><path d="M6 15L28 34 47 12 67 34 91 10 114 22Q111 92 60 92Q9 92 6 15Z" fill="#ff9fc6" stroke="#b9508b" stroke-width="4"/></svg>';$('hatch').append(d);later(()=>d.remove(),700)}
- sound('roar');later(()=>sound('win'),280);burst(p.x,p.y,15);
- speak(words[eggCount]+'! Super! '+(eggTarget===1?'Ein pinker Dino!':words[eggTarget]+' pinke Dinos!'));later(newEgg,2500);
+ if(game!=='egg'||eggBusy)return;eggBusy=true;
+ eggCount++;bounce($('eggButton'));sound('crack');all('.crack')[eggCount-1].classList.add('show');$('dots').children[eggCount-1].classList.add('done');const p=center($('eggButton'));burst(p.x,p.y);
+ if(eggCount<eggTarget){speakNumber(eggCount,()=>{eggBusy=false});return}
+ $('eggButton').hidden=true;$('hatch').hidden=false;
+ for(let i=0;i<eggTarget;i++){
+  const d=document.createElement('div');d.className='hatchling';
+  const id=i%2?'trike':'baby',palette=dinoPalettes[(eggRound+i)%dinoPalettes.length];
+  d.style.setProperty('--dino-main',palette[0]);d.style.setProperty('--dino-accent',palette[1]);
+  d.innerHTML=svg(id);
+  if(goldEgg&&i===0)d.innerHTML=d.innerHTML.replace('</svg>','<g transform="translate(166 3)"><path d="M0 5L14 17 26 0 38 17 52 5 46 32H6Z" fill="#ffd66b" stroke="#b78528" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="22" r="4" fill="#ff69b4"/></g></svg>');
+  d.style.animationDelay=i*35+'ms';$('hatch').append(d);
+ }
+ for(const side of ['left','right']){
+  const d=document.createElement('div');d.className='shell '+side;d.innerHTML='<svg viewBox="0 0 120 100"><path d="M6 15L28 34 47 12 67 34 91 10 114 22Q111 92 60 92Q9 92 6 15Z" fill="'+eggPalette[0]+'" stroke="#b9508b" stroke-width="4"/></svg>';
+  $('hatch').append(d);later(()=>d.remove(),700);
+ }
+ sound('roar');burst(p.x,p.y,15);
+ speakNumber(eggCount,()=>{
+  sound(goldEgg?'gold':'win');
+  speak(praise()+' '+(eggTarget===1?'Ein pinker Dino!':words[eggTarget]+' pinke Dinos!'),()=>later(newEgg,2500));
+ },true);
 }
 bind($('eggButton'),hitEgg);
 
-// Game 2: chọn món trùng hình mục tiêu, đếm 1–10, khóa ngắn trong lúc bay.
-let feedTarget=1,feedCount=0,feedRound=0,foodType='berry',feedBusy=false;
+// Game 2: mọi món đều tính, đếm 1–5; thưởng sau mỗi 3 lượt hoàn thành.
+let feedTarget=1,feedCount=0,feedRound=0,feedBusy=false,feedCompleted=0;
 function newFeed(){
- feedTarget=feedRound%10+1;foodType=foods[feedRound%foods.length];feedRound++;feedCount=0;feedBusy=false;$('foodTargetIcon').setAttribute('href','#'+foodType);$('feedTarget').textContent=feedTarget;$('feedProgress').textContent='0/'+feedTarget;
- all('#foods button').forEach(b=>b.classList.toggle('match',b.dataset.food===foodType));
+ feedTarget=feedRound%5+1;feedRound++;feedCount=0;feedBusy=false;
+ $('feedTarget').textContent=feedTarget;$('feedProgress').textContent='0/'+feedTarget;
 }
+
 function mouthPoint(){
  const a=$('rexArt'),m=a.getScreenCTM();if(!m)return center($('mouth'));const p=a.createSVGPoint();p.x=256;p.y=120;const q=p.matrixTransform(m);return {x:q.x,y:q.y}
 }
-function flyFood(button){
- const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=svg(foodType,'0 0 100 100');$('fx').append(d);
+function flyFood(button,kind){
+ const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=svg(kind,'0 0 100 100');$('fx').append(d);
  const point=(p,s=1)=>`translate3d(${p.x-32}px,${p.y-32}px,0) scale(${s})`;
  motion(d,[{transform:point(from),opacity:1},{transform:point(to,.25),opacity:.65}],210);later(()=>d.remove(),215);
 }
-function feed(button){
- if(game!=='feed'||feedBusy)return;bounce(button);
- if(button.dataset.food!==foodType){bounce($('feedGoal'));return}
- feedBusy=true;feedCount++;$('feedProgress').textContent=feedCount+'/'+feedTarget;flyFood(button);const final=feedCount===feedTarget;speak(words[feedCount]+'!'+(final?' Lecker! Dankeschön!':''));
- later(()=>{sound('chew');bounce($('rexArt'));motion($('jaw'),[{opacity:0},{opacity:1},{opacity:0},{opacity:1},{opacity:0}],320);const p=mouthPoint();burst(p.x,p.y,6);
-  if(final){motion($('rexArt'),[{transform:'rotate(0)'},{transform:'translateY(-14px) rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'translateY(-10px) rotate(-5deg)'},{transform:'rotate(0)'}],900);sound('win');burst(p.x,p.y,18);later(newFeed,2500)}else{feedBusy=false}
- },215);
+function dance(duration){
+ motion($('rexArt'),[{transform:'rotate(0)'},{transform:'translateY(-14px) rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'translateY(-10px) rotate(-5deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],duration);
 }
+function foodReaction(kind){
+ sound('chew');bounce($('rexArt'));motion($('jaw'),[{opacity:0},{opacity:1},{opacity:0},{opacity:1},{opacity:0}],320);
+ const p=mouthPoint();burst(p.x,p.y,6);
+ if(kind==='melon')burst(p.x,p.y,5,['●'],['#58275f']);
+ if(kind==='donut')sound('burp');
+ if(Math.random()<.25)burst(p.x,p.y,5,['♥'],pinks);
+}
+function finishFeed(kind){
+ feedCompleted++;const reward=feedCompleted%3===0;
+ const p=mouthPoint();dance(reward?4000:900);sound(reward?'party':'win');burst(p.x,p.y,18);
+ if(reward){for(const ms of [900,1800,2700,3400])later(()=>{const q=mouthPoint();burst(q.x,q.y,18)},ms)}
+ speak((kind==='berry'?'Mmmh! ':'')+praise()+' Lecker! Dankeschön!');
+ later(newFeed,reward?4000:2500);
+}
+function feed(button){
+ if(game!=='feed'||feedBusy)return;
+ const kind=button.dataset.food;bounce(button);feedBusy=true;feedCount++;
+ $('feedProgress').textContent=feedCount+'/'+feedTarget;flyFood(button,kind);
+ const final=feedCount===feedTarget;
+ later(()=>foodReaction(kind),215);
+ speakNumber(feedCount,()=>{
+  if(final){finishFeed(kind);return}
+  if(kind==='berry'){speak('Mmmh!',()=>{feedBusy=false});return}
+  feedBusy=false;
+ },final);
+}
+
 all('#foods button').forEach(b=>bind(b,()=>feed(b)));
 
 // Game 3: làn riêng tránh chồng bóng, một vòng requestAnimationFrame duy nhất.
 let balls=[],raf=0,prev=0,spawnClock=0,sequence=[],lanes=6,ballSize=100,ballWidth=0;
+let popped=0,goldPending=false,bubbleBusy=false,popTimes=[];
 function nextNumber(){if(!sequence.length){sequence=Array.from({length:10},(_,i)=>i+1);for(let i=9;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}}return sequence.pop()}
 function layoutBubbles(){const w=ballWidth=$('bubbles').clientWidth;lanes=Math.min(6,Math.max(1,Math.floor(w/90)));ballSize=Math.max(80,Math.min(142,Math.floor(w/lanes)-10))}
-function placeBall(b){const w=ballWidth,x=(b.lane+.5)*w/lanes-ballSize/2;b.el.style.transform=`translate3d(${x}px,${b.y}px,0)`}
+function placeBall(b){const w=ballWidth,x=(b.lane+.5)*w/lanes-b.size/2;b.el.style.transform=`translate3d(${x}px,${b.y}px,0)`}
 function spawn(y){
  if(balls.length>=lanes)return;const free=Array.from({length:lanes},(_,i)=>i).filter(i=>!balls.some(b=>b.lane===i));if(!free.length)return;
- const n=nextNumber(),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',ballSize+'px');el.style.setProperty('--bubble',pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',words[n]);el.innerHTML=`<span>${n}</span>${svg(pick(['baby','trike']))}`;
- const b={el,lane:pick(free),y,speed:rand(46,72),n};balls.push(b);$('bubbles').append(el);placeBall(b);
- bind(el,()=>{if(game!=='bubble'||!balls.includes(b))return;const p=center(el);removeBall(b);sound('pop');burst(p.x,p.y,12);speak(words[n]+'!')});
+ const golden=goldPending;goldPending=false;
+ const size=golden?Math.max(ballSize+2,Math.min(Math.round(ballSize*1.17),Math.floor(ballWidth/lanes)-2)):ballSize;
+ const n=nextNumber(),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',size+'px');el.style.setProperty('--bubble',golden?'#ffd66b':pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',(golden?'Super Blase, ':'')+words[n]);el.innerHTML=`<span>${n}</span>${svg(pick(['baby','trike']))}`;
+ const b={el,lane:pick(free),y,speed:rand(46,72),n,size,golden};balls.push(b);$('bubbles').append(el);placeBall(b);
+ bind(el,()=>{
+  if(game!=='bubble'||!balls.includes(b))return;
+  if(bubbleBusy){const art=el.querySelector('svg');if(art)bounce(art);return}
+  bubbleBusy=true;const p=center(el);removeBall(b,true);popped++;
+  if(popped%10===0)goldPending=true;
+  const now=Date.now();popTimes=popTimes.filter(t=>now-t<=5000);popTimes.push(now);
+  const wow=popTimes.length>=3;if(wow)popTimes=[];
+  sound('pop');burst(p.x,p.y,golden?24:12);
+  if(golden)sound('gold');
+  speakNumber(n,()=>{
+   if(wow){speak('Wow!',()=>{bubbleBusy=false});return}
+   bubbleBusy=false;
+  },false,golden?1.27:1.15);
+ });
 }
-function removeBall(b){b.el.remove();balls=balls.filter(x=>x!==b)}
+function removeBall(b,wasPopped=false){if(b.golden&&!wasPopped)goldPending=true;b.el.remove();balls=balls.filter(x=>x!==b)}
 function loop(t){
  if(game!=='bubble')return;const dt=prev?Math.min((t-prev)/1000,.05):0;prev=t;spawnClock+=dt;
- for(const b of balls.slice()){b.y-=b.speed*dt;if(b.y< -ballSize-8)removeBall(b);else placeBall(b)}
+ for(const b of balls.slice()){b.y-=b.speed*dt;if(b.y< -b.size-8)removeBall(b);else placeBall(b)}
  if(spawnClock>.62){spawnClock=0;spawn($('bubbles').clientHeight+6)}raf=requestAnimationFrame(loop);
 }
-function stopBubbles(){cancelAnimationFrame(raf);raf=0;prev=0;spawnClock=0;balls=[];$('bubbles').replaceChildren()}
+function stopBubbles(){cancelAnimationFrame(raf);raf=0;prev=0;spawnClock=0;if(balls.some(b=>b.golden))goldPending=true;balls=[];$('bubbles').replaceChildren()}
 function startBubbles(){stopBubbles();layoutBubbles();const h=$('bubbles').clientHeight;for(let i=0;i<Math.min(4,lanes);i++)spawn(h*(.16+i*.18));raf=requestAnimationFrame(loop)}
 window.addEventListener('resize',()=>{if(started&&game==='bubble')startBubbles()});
 
 // Một lần chạm mở khóa cả ba hệ thống âm thanh, không await trước speak/play.
-bind($('start'),()=>{if(started)return;resumeAudio();speak('Hallo!');started=true;$('welcome').hidden=true;$('app').hidden=false;newEgg()},true);
+bind($('start'),()=>{if(started)return;resumeAudio();speak('Hallo!');started=true;$('welcome').hidden=true;$('app').hidden=false;newEgg();armGameHints()},true);
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>console.warn('Offline cache:',e)))}
 </script>
 </body>
