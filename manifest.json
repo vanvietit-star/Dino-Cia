@@ -11,6 +11,12 @@
   "theme_color": "#FFE4EC",
   "icons": [
     {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20192%20192'%3E%3Crect%20width='192'%20height='192'%20rx='42'%20fill='%23FFE4EC'/%3E%3Cpath%20d='M62%20129Q24%20138%2016%2097Q9%20153%2065%20158'%20fill='%23FF69B4'/%3E%3Cellipse%20cx='85'%20cy='132'%20rx='45'%20ry='40'%20fill='%23FF8DA1'/%3E%3Crect%20x='68'%20y='34'%20width='106'%20height='83'%20rx='40'%20fill='%23FF8DA1'/%3E%3Cellipse%20cx='103'%20cy='68'%20rx='17'%20ry='21'%20fill='white'/%3E%3Cellipse%20cx='147'%20cy='68'%20rx='15'%20ry='19'%20fill='white'/%3E%3Ccircle%20cx='108'%20cy='71'%20r='9'%20fill='%2358275f'/%3E%3Ccircle%20cx='151'%20cy='71'%20r='8'%20fill='%2358275f'/%3E%3Cpath%20d='M118%2096Q135%20110%20151%2096'%20fill='none'%20stroke='%2358275f'%20stroke-width='5'%20stroke-linecap='round'/%3E%3C/svg%3E",
       "sizes": "any",
       "type": "image/svg+xml",

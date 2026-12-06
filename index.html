@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Dino-Cia">
 <meta name="theme-color" content="#FFE4EC">
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Dino-Cia</title>
 <style>
 :root{--pink:#FFE4EC;--hot:#FF69B4;--coral:#FF8DA1;--lilac:#E0BBE4;--cream:#FFF3B0;--ink:#58275f}
@@ -80,6 +81,19 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 @media (max-width:500px){nav{gap:clamp(4px,2vw,12px)}#albumGrid{width:100%;gap:5px}}
 @media (orientation:landscape) and (max-height:520px){#album{flex-direction:row}#albumGrid{width:min(78%,650px);height:100%;grid-template-columns:repeat(5,minmax(80px,1fr));grid-template-rows:repeat(2,minmax(80px,1fr))}}
 #app.backgroundPaused .hatchling,#app.backgroundPaused .shell{animation-play-state:paused}
+/* Dino World: static scenery, no extra moving background layers. */
+#stage[data-world="meadow"]{background:radial-gradient(ellipse at 18% 110%,#cde9c6 0 36%,transparent 37%),radial-gradient(ellipse at 88% 110%,#bfe4cc 0 42%,transparent 43%),linear-gradient(180deg,#fff8fc,#ffeaf3 74%,#e0f0d7 74%)}
+#stage[data-world="forest"]{background:radial-gradient(ellipse at 0% 50%,#d1e8cf 0 22%,transparent 23%),radial-gradient(ellipse at 100% 52%,#bce3d3 0 22%,transparent 23%),linear-gradient(#f3f5e7 0 73%,#d7e9c6 73%)}
+#stage[data-world="beach"]{background:radial-gradient(circle at 83% 18%,#fff3b0 0 7%,transparent 8%),linear-gradient(#e9f8ff 0 53%,#c0e8e4 53% 74%,#fff0ce 74%)}
+#stage[data-world="night"]{background:radial-gradient(circle at 83% 18%,#fff3b0 0 6%,transparent 7%),linear-gradient(#d8c9f1,#eedff8 73%,#c8b7e5 73%)}
+#albumControls{display:flex;align-items:center;justify-content:center;gap:8px;flex:none}
+#albumControls button{width:80px;height:80px;border-radius:26px;border:3px solid white;padding:12px;background:#fff8fc}
+#albumControls #albumClose,#albumControls [aria-current="true"]{background:var(--cream)}
+#albumGrid{width:min(94%,820px);height:min(78%,650px);grid-template-columns:repeat(4,minmax(80px,1fr));grid-template-rows:repeat(3,minmax(80px,1fr))}
+.albumTile.newSilhouette svg{filter:brightness(0) opacity(.55)}
+@media(max-width:500px){#albumGrid{width:100%;grid-template-columns:repeat(3,minmax(80px,1fr));grid-template-rows:repeat(4,minmax(80px,1fr))}}
+@media(orientation:landscape) and (max-height:520px){#albumControls{flex-direction:column;gap:4px}#albumGrid{width:min(82%,820px);height:100%;grid-template-columns:repeat(6,minmax(80px,1fr));grid-template-rows:repeat(2,minmax(80px,1fr))}}
+@media(max-width:360px){nav{gap:2px}#app{padding-left:4px;padding-right:4px}}
 </style>
 </head>
 <body>
@@ -162,6 +176,46 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 <symbol id="homeIcon" viewBox="0 0 100 100"><path d="M12 47L50 12 88 47H77V86H59V60H41V86H23V47Z" fill="#FF8DA1" stroke="#58275f" stroke-width="5" stroke-linejoin="round"/></symbol>
 <symbol id="silhouette-baby" viewBox="0 0 300 260"><g fill="#a48bae" stroke="#a48bae" stroke-width="5"><path d="M96 165Q38 180 19 126Q13 192 91 208"/><path d="M86 151L76 122 107 136 119 111 139 142"/><ellipse cx="137" cy="181" rx="68" ry="57"/><ellipse cx="102" cy="233" rx="33" ry="15"/><ellipse cx="179" cy="234" rx="35" ry="15"/><path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z"/><path d="M165 166Q186 150 194 166Q188 180 173 182"/></g></symbol>
 <symbol id="silhouette-trike" viewBox="0 0 300 260"><g fill="#a48bae" stroke="#a48bae" stroke-width="5"><path d="M100 169Q42 178 17 145Q20 206 103 208"/><ellipse cx="137" cy="180" rx="82" ry="55"/><rect x="77" y="200" width="37" height="39" rx="15"/><rect x="166" y="200" width="37" height="39" rx="15"/><path d="M168 151Q107 139 110 75Q110 24 156 27Q183 4 208 27Q251 16 263 62Q293 92 250 148Z"/><path d="M172 82L155 36 190 66M232 80L253 40 251 85"/><ellipse cx="214" cy="128" rx="65" ry="50"/><path d="M207 145L224 119 233 148"/></g></symbol>
+<symbol id="stego" viewBox="0 0 300 260">
+ <path d="M94 159Q38 164 16 117Q5 199 92 207" fill="var(--dino-main,#83cfa9)" stroke="#517b68" stroke-width="5"/>
+ <path d="M65 136L65 76 101 109 122 42 152 108 180 65 205 138Z" fill="#fff3b0" stroke="#99834e" stroke-width="5" stroke-linejoin="round"/>
+ <ellipse cx="145" cy="174" rx="100" ry="66" fill="var(--dino-main,#83cfa9)" stroke="#517b68" stroke-width="5"/>
+ <ellipse cx="237" cy="159" rx="57" ry="49" fill="var(--dino-main,#83cfa9)" stroke="#517b68" stroke-width="5"/>
+ <ellipse cx="90" cy="231" rx="31" ry="18" fill="var(--dino-accent,#65b790)"/><ellipse cx="186" cy="231" rx="35" ry="18" fill="var(--dino-accent,#65b790)"/>
+ <circle cx="110" cy="160" r="12" fill="#fff3b0" opacity=".8"/><circle cx="145" cy="143" r="8" fill="#fff3b0" opacity=".8"/>
+ <ellipse cx="217" cy="143" rx="20" ry="25" fill="white"/><ellipse cx="261" cy="143" rx="19" ry="24" fill="white"/><ellipse cx="222" cy="148" rx="10" ry="15" fill="#58275f"/><ellipse cx="266" cy="148" rx="10" ry="15" fill="#58275f"/>
+ <circle cx="225" cy="141" r="4" fill="white"/><circle cx="269" cy="141" r="4" fill="white"/><path d="M227 181Q248 199 268 180" fill="none" stroke="#58275f" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="brachio" viewBox="0 0 300 260">
+ <path d="M89 175Q35 187 14 150Q4 221 95 219" fill="var(--dino-main,#91c6e9)" stroke="#6688a1" stroke-width="5"/>
+ <ellipse cx="123" cy="185" rx="83" ry="54" fill="var(--dino-main,#91c6e9)" stroke="#6688a1" stroke-width="5"/>
+ <path d="M157 191Q145 120 175 62L218 68Q190 121 213 193Z" fill="var(--dino-main,#91c6e9)" stroke="#6688a1" stroke-width="5"/>
+ <path d="M184 84Q163 135 183 181" fill="none" stroke="#fff3b0" stroke-width="19" stroke-linecap="round" opacity=".65"/>
+ <ellipse cx="220" cy="53" rx="68" ry="43" fill="var(--dino-main,#91c6e9)" stroke="#6688a1" stroke-width="5"/>
+ <rect x="76" y="214" width="49" height="35" rx="15" fill="var(--dino-accent,#76b2dc)"/><rect x="168" y="214" width="49" height="35" rx="15" fill="var(--dino-accent,#76b2dc)"/>
+ <ellipse cx="200" cy="43" rx="21" ry="25" fill="white"/><ellipse cx="253" cy="43" rx="20" ry="25" fill="white"/><ellipse cx="205" cy="49" rx="10" ry="15" fill="#58275f"/><ellipse cx="258" cy="49" rx="10" ry="15" fill="#58275f"/>
+ <circle cx="209" cy="42" r="4" fill="white"/><circle cx="261" cy="42" r="4" fill="white"/><path d="M220 72Q243 89 265 71" fill="none" stroke="#58275f" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="ankylo" viewBox="0 0 300 260">
+ <path d="M97 175Q46 155 26 181" fill="none" stroke="var(--dino-accent,#dab66a)" stroke-width="23" stroke-linecap="round"/><circle cx="25" cy="181" r="23" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
+ <ellipse cx="144" cy="174" rx="98" ry="64" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
+ <path d="M58 144Q133 50 228 144L212 178Q140 132 75 178Z" fill="var(--dino-accent,#dab66a)" stroke="#9e8251" stroke-width="5"/>
+ <g fill="#fff3b0"><circle cx="95" cy="137" r="15"/><circle cx="132" cy="112" r="15"/><circle cx="171" cy="117" r="15"/><circle cx="202" cy="142" r="13"/></g>
+ <ellipse cx="239" cy="177" rx="55" ry="46" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
+ <ellipse cx="99" cy="233" rx="31" ry="16" fill="var(--dino-accent,#dab66a)"/><ellipse cx="187" cy="233" rx="34" ry="16" fill="var(--dino-accent,#dab66a)"/>
+ <ellipse cx="219" cy="165" rx="20" ry="24" fill="white"/><ellipse cx="262" cy="165" rx="18" ry="23" fill="white"/><ellipse cx="224" cy="169" rx="10" ry="14" fill="#58275f"/><ellipse cx="266" cy="169" rx="9" ry="14" fill="#58275f"/>
+ <path d="M227 198Q249 215 270 195" stroke="#58275f" stroke-width="5" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ptero" viewBox="0 0 300 260">
+ <path d="M136 125Q63 43 7 76Q51 133 81 198L136 168M164 125Q237 43 293 76Q250 133 220 198L164 168" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M15 80L85 115 81 198M285 80L215 115 220 198" stroke="#a97779" stroke-width="4" fill="none"/>
+ <ellipse cx="150" cy="170" rx="45" ry="55" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5"/>
+ <path d="M116 71L136 12 185 72" fill="var(--dino-accent,#ce8274)" stroke="#a97779" stroke-width="5"/>
+ <ellipse cx="150" cy="97" rx="63" ry="48" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5"/>
+ <ellipse cx="125" cy="90" rx="23" ry="28" fill="white"/><ellipse cx="177" cy="90" rx="21" ry="27" fill="white"/><ellipse cx="130" cy="94" rx="11" ry="16" fill="#58275f"/><ellipse cx="181" cy="94" rx="11" ry="16" fill="#58275f"/>
+ <circle cx="133" cy="87" r="5" fill="white"/><circle cx="184" cy="87" r="5" fill="white"/>
+ <path d="M134 119L200 130 140 150Z" fill="#fff3b0" stroke="#a97779" stroke-width="5" stroke-linejoin="round"/><path d="M134 218L124 239M168 218L179 239" stroke="var(--dino-accent,#ce8274)" stroke-width="12" stroke-linecap="round"/>
+</symbol>
 </defs>
 </svg>
 <section id="welcome"><button id="start" aria-label="Spielen"><span class="halo"></span><svg viewBox="0 0 300 260"><use href="#baby"/></svg><span class="play"><svg viewBox="0 0 60 60"><use href="#playIcon"/></svg></span></button></section>
@@ -193,13 +247,13 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
   <section class="game" id="bubbleGame" hidden><div id="bubbles"></div></section>
  </div>
 </main>
-<section id="album" hidden aria-label="Dino-Album"><button id="albumClose" aria-label="Zurück"><svg viewBox="0 0 100 100"><use href="#homeIcon"/></svg></button><div id="albumGrid"></div></section>
+<section id="album" hidden aria-label="Dino-Album"><div id="albumControls"><button id="albumClose" aria-label="Zurück"><svg viewBox="0 0 100 100"><use href="#homeIcon"/></svg></button><button id="albumPrev" aria-label="Erste Seite"><svg viewBox="0 0 100 100"><path d="M66 20L35 50 66 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="albumNext" aria-label="Zweite Seite"><svg viewBox="0 0 100 100"><path d="M34 20L65 50 34 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="albumGrid"></div></section>
 <div id="ver" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"></div>
 <audio id="silent" loop preload="auto" playsinline aria-hidden="true"></audio>
 <script>
 'use strict';
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 const $=id=>document.getElementById(id);
 $('ver').textContent='v'+APP_VERSION;
 const all=s=>Array.from(document.querySelectorAll(s));
@@ -318,7 +372,7 @@ document.addEventListener('pointerup',()=>{if(started&&!background)resumeAudio()
 
 // Hiệu ứng: pool 24 spark + 6 bóng + tối đa 3 món bay; không vượt trần 40.
 let animations=new WeakMap();
-function motion(el,frames,duration){try{const old=animations.get(el);if(old)old.cancel();const a=el.animate(frames,{duration,easing:'ease-out'});animations.set(el,a);return a}catch(e){return null}}
+function motion(el,frames,duration){try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){frames=frames.map(f=>({opacity:f.opacity??1,transform:'none'}));duration=Math.min(duration,120)}const old=animations.get(el);if(old)old.cancel();const a=el.animate(frames,{duration,easing:'ease-out'});animations.set(el,a);return a}catch(e){return null}}
 function bounce(el){motion(el,[{transform:'scale(1)'},{transform:'scale(.89) rotate(-5deg)'},{transform:'scale(1.06) rotate(3deg)'},{transform:'scale(1)'}],240)}
 function center(el){const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
 const sparkPool=[],activeSparks=new Map();let liveSparks=0;
@@ -360,7 +414,7 @@ const Progress=(()=>{
  const key=d=>d.kind+':'+d.palette+':'+Number(d.crown);
  function load(){const d=blank();try{const raw=JSON.parse(localStorage.getItem(KEY));if(!raw||raw.version!==schema)return d;
  for(const g of ['egg','feed']){d[g].completed=integer(raw[g]?.completed);d[g].max=limit(d[g].completed)}
- if(Array.isArray(raw.album)){const unique=new Map();for(const a of raw.album)if(a&&['baby','trike'].includes(a.kind)&&Number.isInteger(a.palette)&&a.palette>=0&&a.palette<3&&typeof a.crown==='boolean')unique.set(key(a),{kind:a.kind,palette:a.palette,crown:a.crown});d.album=[...unique.values()].slice(0,24)}
+ if(Array.isArray(raw.album)){const unique=new Map();for(const a of raw.album)if(a&&['baby','trike','stego','brachio','ankylo','ptero'].includes(a.kind)&&Number.isInteger(a.palette)&&a.palette>=0&&a.palette<8&&typeof a.crown==='boolean')unique.set(key(a),{kind:a.kind,palette:a.palette,crown:a.crown});d.album=[...unique.values()].slice(0,24)}
  if(Array.isArray(raw.numbers))for(let i=0;i<10;i++)for(const k of ['hits','misses','wrong','quick','found','assisted','unanswered'])d.numbers[i][k]=integer(raw.numbers[i]?.[k]);
  }catch(e){}return d}
  const data=load();let pending=0,dirty=false;
@@ -422,7 +476,7 @@ function switchGame(next){
  if(next==='egg'){if(!initialized.egg||eggResetPending)newEgg()}
  if(next==='feed'){if(!initialized.feed||feedResetPending)newFeed()}
  if(next==='bubble'){popTimes=[];normalPops=0;if(!initialized.bubble||ballWidth!==$('bubbles').clientWidth)startBubbles();else{prev=0;raf=requestAnimationFrame(loop)}}
- initialized[next]=true;armGameHints();
+ initialized[next]=true;applyWorld();armGameHints();
 }
 
 all('nav button[data-game]').forEach(b=>bind(b,()=>{if(game!==b.dataset.game)switchGame(b.dataset.game)}));
@@ -434,10 +488,24 @@ const eggPalettes=[
  ['#e0bbe4','#c69bda','#f7e5ff',1],
  ['#fff3b0','#f2d879','#fff9de',1]
 ];
-const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f678ad']];
+const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f678ad'],['#c5a3e5','#a78bcf'],['#83cfa9','#65b790'],['#91c6e9','#76b2dc'],['#f4ce80','#dab66a'],['#f5b39e','#ce8274']];
+const dinoKinds=['baby','trike','stego','brachio','ankylo','ptero'];
+const dinoNames={baby:'Rosa',trike:'Lila',stego:'Minty',brachio:'Balu',ankylo:'Sunny',ptero:'Peach'};
+const dinoColors=['rosa','rosa','rosa','lila','grün','blau','gelb','orange'];
+// Preserve all nine legacy keys; 15 additional reachable variants.
+const catalog=(()=>{const a=[];for(const kind of ['baby','trike'])for(let palette=0;palette<3;palette++)a.push({kind,palette,crown:false});for(let palette=0;palette<3;palette++)a.push({kind:'baby',palette,crown:true});for(const [kind,colors] of [['stego',[4,3,6,0]],['brachio',[5,4,0,3]],['ankylo',[6,5,4,7]],['ptero',[7,3,5]]])for(const palette of colors)a.push({kind,palette,crown:false});return a})();
+function chooseDino(crown){
+ const options=catalog.filter(d=>d.crown===crown),have=new Set(Progress.data.album.map(Progress.key));
+ const missing=options.filter(d=>!have.has(Progress.key(d)));
+ const item=pick(missing.length?missing:options);return {...item};
+}
+const worlds=['meadow','forest','beach','night'],gameWorlds={egg:'meadow',feed:'meadow',bubble:'meadow'};
+function applyWorld(){ $('stage').setAttribute('data-world',gameWorlds[game]) }
+function chooseWorld(g,round){gameWorlds[g]=worlds[Math.floor(round/2)%worlds.length];if(game===g)applyWorld()}
+
 function newEgg(){
  eggResetPending=false;initialized.egg=true;eggTarget=eggRound%Progress.data.egg.max+1;goldEgg=(eggRound+1)%5===0;
- eggPalette=goldEgg?['#ffd66b','#e8a82d','#fff3b0',1]:eggPalettes[eggRound%eggPalettes.length];eggRound++;
+ eggPalette=goldEgg?['#ffd66b','#e8a82d','#fff3b0',1]:eggPalettes[eggRound%eggPalettes.length];eggRound++;chooseWorld('egg',eggRound-1);
  eggCount=0;$('dots').classList.toggle('many',eggTarget>5);$('hatch').classList.toggle('many',eggTarget>6);$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
  for(const [i,key] of ['--egg-main','--egg-spots','--egg-light','--egg-extra'].entries())$('eggButton').style.setProperty(key,eggPalette[i]);
  all('.crack').forEach(c=>c.classList.remove('show'));$('dots').replaceChildren();
@@ -451,7 +519,7 @@ function hitEgg(){
  let newDino=false;
  for(let i=0;i<eggTarget;i++){
   const d=document.createElement('div');d.className='hatchling';
-  const item={kind:i%2?'trike':'baby',palette:(eggRound+i)%dinoPalettes.length,crown:goldEgg&&i===0};paintDino(d,item);if(Progress.collect(item))newDino=true;
+  const item=chooseDino(goldEgg&&i===0);paintDino(d,item);d.dataset.kind=item.kind;d.dataset.palette=String(item.palette);if(Progress.collect(item))newDino=true;
   d.style.animationDelay=i*35+'ms';$('hatch').append(d);
  }
  for(const side of ['left','right']){
@@ -459,33 +527,42 @@ function hitEgg(){
   $('hatch').append(d);later(()=>d.remove(),700);
  }
  const unlocked=Progress.complete('egg');sound('roar');burst(p.x,p.y,15);if(newDino)burst(p.x,p.y,9,['★','✦'],['#FFD66B','#FFF3B0']);later(()=>{sound(goldEgg?'gold':'win');if(unlocked)unlockEffect(p)},280);
- speak(words[eggCount]+'! '+praise()+' '+(eggTarget===1?'Ein pinker Dino!':words[eggTarget]+' pinke Dinos!'));
+ speak(words[eggCount]+'! '+praise()+' '+(eggTarget===1?'Ein Dino!':words[eggTarget]+' Dinos!'));
  later(newEgg,2500);
 }
 bind($('eggButton'),hitEgg);
 // Trong 2,5 giây nở trứng, mọi chạm vùng trứng đều chơi cùng Dino con.
 $('eggArea').addEventListener('pointerdown',e=>{
  if(game!=='egg'||albumOpen||background||!$('eggButton').hidden||e.target.closest('button')||e.button!==0)return;
- const dinos=all('#hatch .hatchling');const d=e.target.closest('.hatchling')||pick(dinos);if(d)bounce(d);
+ const dinos=all('#hatch .hatchling');const d=e.target.closest('.hatchling')||pick(dinos);if(d){reactDino(d.querySelector('svg')||d,d.dataset.kind,e,d);if(d.dataset.palette)speak(dinoColors[Number(d.dataset.palette)]+'!')}
  burst(e.clientX,e.clientY,4,['♥','✦','★'],pinks);sound('pling');
 });
 
 // Album uses the nine reachable variants: six normal and three crowned babies.
 function paintDino(el,item,silhouette=false){
- const palette=dinoPalettes[item.palette];el.style.setProperty('--dino-main',palette[0]);el.style.setProperty('--dino-accent',palette[1]);el.innerHTML=svg(silhouette?'silhouette-'+item.kind:item.kind);
+ const palette=dinoPalettes[item.palette];el.style.setProperty('--dino-main',palette[0]);el.style.setProperty('--dino-accent',palette[1]);el.innerHTML=svg(silhouette&&['baby','trike'].includes(item.kind)?'silhouette-'+item.kind:item.kind);if(silhouette&&!['baby','trike'].includes(item.kind))el.classList.add('newSilhouette');
  if(item.crown)el.innerHTML=el.innerHTML.replace('</svg>','<g transform="translate(166 3)"><path d="M0 5L14 17 26 0 38 17 52 5 46 32H6Z" fill="'+(silhouette?'#a48bae':'#ffd66b')+'" stroke="'+(silhouette?'#a48bae':'#b78528')+'" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="22" r="4" fill="'+(silhouette?'#a48bae':'#ff69b4')+'"/></g></svg>');
 }
-const albumAnimations=new Set(),pausedAnimations=new Set();
-function renderAlbum(){
- const grid=$('albumGrid');grid.replaceChildren();const slots=[];
- for(const kind of ['baby','trike'])for(let palette=0;palette<3;palette++)slots.push({kind,palette,crown:false});
- for(let palette=0;palette<3;palette++)slots.push({kind:'baby',palette,crown:true});
- const acquired=new Set(Progress.data.album.map(Progress.key));
- for(const item of slots){
-  const found=acquired.has(Progress.key(item)),b=document.createElement('button');b.className='albumTile'+(found?'':' silhouette');b.setAttribute('aria-label',found?'Dino':'Überraschung');paintDino(b,item,!found);grid.append(b);
-  bind(b,()=>{const p=center(b),art=b.querySelector('svg')||b;const old=animations.get(art);if(old)albumAnimations.delete(old);const a=motion(art,[{transform:'scale(1)'},{transform:'scale(.89) rotate(-5deg)'},{transform:'scale(1.06) rotate(3deg)'},{transform:'scale(1)'}],240);if(a){albumAnimations.add(a);a.onfinish=()=>albumAnimations.delete(a)}burst(p.x,p.y,found?8:4,['♥','✦','★'],pinks);sound('pling');if(found)speak(pick(['Hallo!','Hi!','Guten Tag!','Hallo, du!']))});
- }
+const albumAnimations=new Set(),pausedAnimations=new Set();let albumPage=0;
+function reactDino(art,kind,e,host=art){
+ const rect=host.getBoundingClientRect(),y=e&&Number.isFinite(e.clientY)?(e.clientY-rect.top)/Math.max(1,rect.height):.5;
+ const x=e&&Number.isFinite(e.clientX)?(e.clientX-rect.left)/Math.max(1,rect.width):.5;
+ const peak=kind==='ptero'?'translateY(-13px) rotate(7deg) scale(1.05)':kind==='brachio'?'rotate(-8deg) translateY(-4px)':kind==='stego'?'rotate(5deg) translateX(5px)':kind==='ankylo'?'rotate(-6deg) translateX(-6px)':y<.38?'scale(.94) rotate(4deg)':x<.3?'rotate(-7deg)':'scale(1.09) translateY(-5px)';
+ return motion(art,[{transform:'none'},{transform:peak},{transform:'none'}],340);
 }
+function cancelAlbumArt(){for(const a of albumAnimations)a.cancel();albumAnimations.clear()}
+function renderAlbum(){
+ cancelAlbumArt();const grid=$('albumGrid');grid.replaceChildren();
+ const acquired=new Set(Progress.data.album.map(Progress.key));
+ for(const item of catalog.slice(albumPage*12,albumPage*12+12)){
+  const found=acquired.has(Progress.key(item)),b=document.createElement('button');b.className='albumTile'+(found?'':' silhouette');b.setAttribute('aria-label',found?dinoNames[item.kind]:'Überraschung');paintDino(b,item,!found);grid.append(b);
+  bind(b,e=>{if(background||!albumOpen)return;const p=center(b),art=b.querySelector('svg')||b;const old=animations.get(art);if(old)albumAnimations.delete(old);const a=reactDino(art,item.kind,e,b);if(a){albumAnimations.add(a);a.onfinish=()=>albumAnimations.delete(a)}burst(p.x,p.y,found?8:4,['♥','✦','★'],pinks);sound('pling');if(found)speak('Hallo! Ich bin '+dinoNames[item.kind]+'. Ich bin '+dinoColors[item.palette]+'!')});
+ }
+ $('albumPrev').setAttribute('aria-current',String(albumPage===0));$('albumNext').setAttribute('aria-current',String(albumPage===1));
+}
+bind($('albumPrev'),()=>{if(albumOpen&&!background){albumPage=0;renderAlbum();sound('pling')}});
+bind($('albumNext'),()=>{if(albumOpen&&!background){albumPage=1;renderAlbum();sound('pling')}});
+
 function openAlbum(){
  if(!started||albumOpen||background)return;stopSpeech();stopSounds();clearSparks();clearFlights();
  albumOpen=true;albumOpenedAt=Date.now();pauseGameTimers();cancelAnimationFrame(raf);raf=0;prev=0;
@@ -493,7 +570,7 @@ function openAlbum(){
  $('app').classList.add('albumPaused');$('app').inert=true;$('album').hidden=false;renderAlbum();
 }
 function closeAlbum(){
- if(!albumOpen)return;stopSpeech();stopSounds();clearSparks();cancelScope('album');for(const a of albumAnimations)a.cancel();albumAnimations.clear();$('albumGrid').replaceChildren();$('album').hidden=true;$('app').classList.remove('albumPaused');$('app').inert=false;
+ if(!albumOpen||background)return;stopSpeech();stopSounds();clearSparks();cancelScope('album');for(const a of albumAnimations)a.cancel();albumAnimations.clear();$('albumGrid').replaceChildren();$('album').hidden=true;$('app').classList.remove('albumPaused');$('app').inert=false;
  const elapsed=Date.now()-albumOpenedAt;popTimes=popTimes.map(t=>t+elapsed);if(findTarget)findStarted+=elapsed;
  albumOpen=false;for(const a of pausedAnimations){try{a.play()}catch(e){}}pausedAnimations.clear();resumeGameTimers();
  if(game==='bubble'&&!background){if(ballWidth!==$('bubbles').clientWidth){layoutBubbles();for(const b of balls.slice())if(b.lane>=lanes)removeBall(b);else placeBall(b);if(findTarget)ensureTarget()}prev=0;raf=requestAnimationFrame(loop)}
@@ -508,7 +585,7 @@ function clearFeedRewards(){for(const id of feedRewardTimers)cancelLater(id);fee
 function feedRewardLater(fn,ms){const id=later(()=>{feedRewardTimers.delete(id);fn()},ms);feedRewardTimers.add(id)}
 function newFeed(){
  feedResetPending=false;initialized.feed=true;cancelLater(feedResetTimer);feedResetTimer=0;clearFeedRewards();
- feedTarget=feedRound%Progress.data.feed.max+1;feedRound++;feedCount=0;
+ feedTarget=feedRound%Progress.data.feed.max+1;feedRound++;chooseWorld('feed',feedRound-1);feedCount=0;
  $('feedTarget').textContent=feedTarget;$('feedProgress').textContent='0/'+feedTarget;
 }
 
@@ -568,11 +645,11 @@ function updateBallNumber(b,n){b.n=n;b.el.setAttribute('aria-label',(b.golden?'S
 function spawn(y,forced=0){
  if(balls.length>=lanes)return;const free=Array.from({length:lanes},(_,i)=>i).filter(i=>!balls.some(b=>b.lane===i));if(!free.length)return;
  const golden=goldPending;goldPending=false;const size=golden?Math.max(ballSize+2,Math.min(Math.round(ballSize*1.17),Math.floor(ballWidth/lanes)-2)):ballSize;
- const n=forced||(findTarget?weightedPick(numbers.filter(x=>x!==findTarget)):nextNumber()),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',size+'px');el.style.setProperty('--bubble',golden?'#ffd66b':pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',(golden?'Super Blase, ':'')+words[n]);el.innerHTML=`<span>${n}</span>${svg(pick(['baby','trike']))}`;
+ const n=forced||(findTarget?weightedPick(numbers.filter(x=>x!==findTarget)):nextNumber()),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',size+'px');el.style.setProperty('--bubble',golden?'#ffd66b':pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',(golden?'Super Blase, ':'')+words[n]);el.innerHTML=`<span>${n}</span>${svg(pick(dinoKinds))}`;
  const b={el,lane:pick(free),y:forced?Math.min(Math.max(0,y),visibleY(size)):y,speed:rand(46,72),n,size,golden};balls.push(b);$('bubbles').append(el);placeBall(b);bind(el,()=>tapBall(b));return b
 }
 function removeBall(b,wasPopped=false){if(b.golden&&!wasPopped)goldPending=true;b.el.remove();balls=balls.filter(x=>x!==b)}
-function registerPop(b){const p=center(b.el);removeBall(b,true);popped++;if(popped%10===0)goldPending=true;const now=Date.now();popTimes=popTimes.filter(t=>now-t<=5000);popTimes.push(now);const wow=popTimes.length>=3;if(wow)popTimes=[];Progress.record(b.n,'hits');return {p,wow}}
+function registerPop(b){const p=center(b.el);removeBall(b,true);popped++;if(popped%12===0)chooseWorld('bubble',Math.floor(popped/6));if(popped%10===0)goldPending=true;const now=Date.now();popTimes=popTimes.filter(t=>now-t<=5000);popTimes.push(now);const wow=popTimes.length>=3;if(wow)popTimes=[];Progress.record(b.n,'hits');return {p,wow}}
 function question(){return 'Wo ist die '+words[findTarget]+'?'}
 function clearFindTimers(){cancelLater(findQuestionTimer);cancelLater(findPulseTimer);cancelLater(findRetryTimer);cancelLater(findDeadline);findQuestionTimer=findPulseTimer=findRetryTimer=findDeadline=0}
 function targetBall(){return balls.find(b=>b.n===findTarget)}

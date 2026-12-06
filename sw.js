@@ -1,11 +1,12 @@
 'use strict';
 // Đổi số phiên bản ở index.html (APP_VERSION) và sw.js (CACHE) cùng nhau.
 // Tăng version mỗi lần cập nhật HTML hoặc manifest.
-const CACHE='dino-cia-v1.7.0';
+const CACHE='dino-cia-v1.8.0';
 const PREFIX='dino-cia-';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const MANIFEST=new URL('./manifest.json',self.registration.scope).href;
-const CORE=[INDEX,MANIFEST];
+const ICON=new URL('./icon-180.png',self.registration.scope).href;
+const CORE=[INDEX,MANIFEST,ICON];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
