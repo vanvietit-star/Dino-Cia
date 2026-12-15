@@ -94,6 +94,22 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 @media(max-width:500px){#albumGrid{width:100%;grid-template-columns:repeat(3,minmax(80px,1fr));grid-template-rows:repeat(4,minmax(80px,1fr))}}
 @media(orientation:landscape) and (max-height:520px){#albumControls{flex-direction:column;gap:4px}#albumGrid{width:min(82%,820px);height:100%;grid-template-columns:repeat(6,minmax(80px,1fr));grid-template-rows:repeat(2,minmax(80px,1fr))}}
 @media(max-width:360px){nav{gap:2px}#app{padding-left:4px;padding-right:4px}}
+/* Game 4: face-up pairs, fixed slots so remaining Dinos never jump. */
+#pairGame{justify-content:center}
+#pairGrid{width:min(96%,880px);height:min(96%,640px);min-height:0;display:grid;grid-template-columns:repeat(var(--pair-columns,2),minmax(0,1fr));grid-template-rows:repeat(2,minmax(80px,1fr));gap:clamp(8px,2vw,20px)}
+.pairTile{width:100%;height:100%;min-width:80px;min-height:80px;display:grid;place-items:center;position:relative;padding:clamp(6px,1.4vw,16px);border:4px solid #fff;border-radius:28px;background:#fff8fc}
+.pairTile svg{width:100%;height:100%;max-width:230px;max-height:230px;min-height:0}
+.pairTile.selected{border-color:var(--hot);background:var(--cream)}
+.pairTile.gone{visibility:hidden;pointer-events:none}
+@media(orientation:portrait){#pairGrid{width:min(96%,600px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--pair-columns,2),minmax(80px,1fr))}}
+@media(max-width:479px) and (orientation:portrait){
+ nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:min(100%,300px);align-self:center}
+ nav button{grid-column:span 2;width:100%;height:80px;border-radius:22px;padding:8px}
+ nav button:nth-child(4){grid-column:2 / span 2}
+ nav button:nth-child(5){grid-column:4 / span 2}
+ #pairGrid{gap:6px}
+}
+@media(orientation:landscape) and (max-height:520px){#pairGrid{gap:6px}.pairTile{padding:5px;border-radius:20px}}
 </style>
 </head>
 <body>
@@ -216,6 +232,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <circle cx="133" cy="87" r="5" fill="white"/><circle cx="184" cy="87" r="5" fill="white"/>
  <path d="M134 119L200 130 140 150Z" fill="#fff3b0" stroke="#a97779" stroke-width="5" stroke-linejoin="round"/><path d="M134 218L124 239M168 218L179 239" stroke="var(--dino-accent,#ce8274)" stroke-width="12" stroke-linecap="round"/>
 </symbol>
+<symbol id="pairIcon" viewBox="0 0 100 100"><rect x="4" y="12" width="49" height="70" rx="12" fill="#fff3b0" stroke="#a84b83" stroke-width="3"/><rect x="47" y="18" width="49" height="70" rx="12" fill="#ffe4ec" stroke="#a84b83" stroke-width="3"/><use href="#baby" x="6" y="21" width="45" height="52"/><use href="#baby" x="49" y="27" width="45" height="52"/><path d="M50 4C42-4 32 8 50 19 68 8 58-4 50 4Z" fill="#ff69b4"/></symbol>
 </defs>
 </svg>
 <section id="welcome"><button id="start" aria-label="Spielen"><span class="halo"></span><svg viewBox="0 0 300 260"><use href="#baby"/></svg><span class="play"><svg viewBox="0 0 60 60"><use href="#playIcon"/></svg></span></button></section>
@@ -224,6 +241,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
   <button data-game="egg" aria-label="Dino-Eier" aria-pressed="true"><svg viewBox="0 0 240 280"><use href="#egg"/></svg></button>
   <button data-game="feed" aria-label="Dino füttern" aria-pressed="false"><svg viewBox="0 0 360 300"><use href="#rex"/></svg></button>
   <button data-game="bubble" aria-label="Zahlen-Blasen" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#bubbleIcon"/></svg></button>
+  <button data-game="pair" aria-label="Dino-Paare" aria-pressed="false"><svg viewBox="0 0 100 100"><use href="#pairIcon"/></svg></button>
   <button id="albumOpen" aria-label="Dino-Album"><svg viewBox="0 0 100 100"><use href="#albumIcon"/></svg></button>
  </nav>
  <div id="stage">
@@ -245,6 +263,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
    </div>
   </section>
   <section class="game" id="bubbleGame" hidden><div id="bubbles"></div></section>
+  <section class="game" id="pairGame" hidden aria-label="Dino-Paare"><div id="pairGrid"></div></section>
  </div>
 </main>
 <section id="album" hidden aria-label="Dino-Album"><div id="albumControls"><button id="albumClose" aria-label="Zurück"><svg viewBox="0 0 100 100"><use href="#homeIcon"/></svg></button><button id="albumPrev" aria-label="Erste Seite"><svg viewBox="0 0 100 100"><path d="M66 20L35 50 66 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="albumNext" aria-label="Zweite Seite"><svg viewBox="0 0 100 100"><path d="M34 20L65 50 34 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="albumGrid"></div></section>
@@ -253,7 +272,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 <audio id="silent" loop preload="auto" playsinline aria-hidden="true"></audio>
 <script>
 'use strict';
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.8.1';
 const $=id=>document.getElementById(id);
 $('ver').textContent='v'+APP_VERSION;
 const all=s=>Array.from(document.querySelectorAll(s));
@@ -447,12 +466,13 @@ function idleHint(){
   if(b){const art=b.el.querySelector('svg');if(art)bounce(art)}
   speak('Platz die Blasen!');
  }
+ if(game==='pair'){hintPair();speak('Finde zwei gleiche Dinos!')}
  if(idleCount<2)idleTimer=later(idleHint,8000);
 }
 function resetIdle(){cancelLater(idleTimer);idleCount=0;idleTimer=0;if(!albumOpen&&!(game==='bubble'&&findTarget))idleTimer=later(idleHint,8000,'game')}
 function armGameHints(){
  resetIdle();later(()=>{
-  const order=['egg','feed','bubble'],next=order[(order.indexOf(game)+1)%order.length];
+  const order=['egg','feed','bubble','pair'],next=order[(order.indexOf(game)+1)%order.length];
   const button=all('nav button').find(b=>b.dataset.game===next);
   if(button)motion(button,[{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],850);
  },180000);
@@ -463,7 +483,7 @@ document.addEventListener('pointerdown',e=>{
  if(!e.target.closest('button')&&!(game==='egg'&&e.target.closest('#eggArea')&&$('eggButton').hidden)){burst(e.clientX,e.clientY,Math.floor(rand(3,5)),['♥','✦','★'],pinks);sound('pling')}
 },{capture:true});
 document.addEventListener('keydown',e=>{if(started&&!albumOpen&&(e.key==='Enter'||e.key===' ')&&!e.repeat)resetIdle()},{capture:true});
-const initialized={egg:false,feed:false,bubble:false};
+const initialized={egg:false,feed:false,bubble:false,pair:false};
 function switchGame(next){
  if(next===game||albumOpen||background)return;
  if(game==='egg'&&eggCount>=eggTarget)eggResetPending=true;
@@ -471,11 +491,12 @@ function switchGame(next){
  for(const el of all('#app *')){const a=animations.get(el);if(a)a.cancel()}
  epoch++;cancelScope('game');cancelScope('album');idleTimer=0;clearFindTimers();findTarget=0;
  cancelAnimationFrame(raf);raf=0;prev=0;stopSpeech();stopSounds();clearSparks();clearFlights();feedResetTimer=0;clearFeedRewards();$('fx').replaceChildren();all('#hatch .shell').forEach(el=>el.remove());
- game=next;for(const name of ['egg','feed','bubble'])$(name+'Game').hidden=name!==next;
+ game=next;for(const name of ['egg','feed','bubble','pair'])$(name+'Game').hidden=name!==next;
  all('nav button[data-game]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===next)));
  if(next==='egg'){if(!initialized.egg||eggResetPending)newEgg()}
  if(next==='feed'){if(!initialized.feed||feedResetPending)newFeed()}
  if(next==='bubble'){popTimes=[];normalPops=0;if(!initialized.bubble||ballWidth!==$('bubbles').clientWidth)startBubbles();else{prev=0;raf=requestAnimationFrame(loop)}}
+ if(next==='pair'&&(!initialized.pair||pairRemaining===0))newPairRound();
  initialized[next]=true;applyWorld();armGameHints();
 }
 
@@ -499,7 +520,7 @@ function chooseDino(crown){
  const missing=options.filter(d=>!have.has(Progress.key(d)));
  const item=pick(missing.length?missing:options);return {...item};
 }
-const worlds=['meadow','forest','beach','night'],gameWorlds={egg:'meadow',feed:'meadow',bubble:'meadow'};
+const worlds=['meadow','forest','beach','night'],gameWorlds={egg:'meadow',feed:'meadow',bubble:'meadow',pair:'meadow'};
 function applyWorld(){ $('stage').setAttribute('data-world',gameWorlds[game]) }
 function chooseWorld(g,round){gameWorlds[g]=worlds[Math.floor(round/2)%worlds.length];if(game===g)applyWorld()}
 
@@ -679,6 +700,54 @@ function loop(t){if(game!=='bubble'||albumOpen||background)return;const dt=prev?
 function stopBubbles(){cancelAnimationFrame(raf);raf=0;prev=0;spawnClock=0;if(balls.some(b=>b.golden))goldPending=true;balls=[];$('bubbles').replaceChildren()}
 function startBubbles(){stopBubbles();layoutBubbles();const h=$('bubbles').clientHeight;if(findTarget)ensureTarget();for(let i=0;i<Math.min(4,lanes);i++)spawn(h*(.16+i*.18));if(!albumOpen&&!background)raf=requestAnimationFrame(loop)}
 window.addEventListener('resize',()=>{if(started&&game==='bubble'&&!albumOpen&&!background)startBubbles()});
+
+// Game 4: open matching, no time pressure, no input delay.
+// Different species in each round make the task approachable for toddlers.
+// Matched tiles remain as invisible grid slots until the next round.
+let pairTiles=[],pairSelected=null,pairRemaining=0,pairCompleted=0,pairNextTimer=0;
+function pairShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newPairRound(){
+ cancelLater(pairNextTimer);pairNextTimer=0;pairSelected=null;
+ const count=pairCompleted>=6?4:pairCompleted>=3?3:2;
+ const kinds=pairShuffle(dinoKinds.slice()).slice(0,count);
+ const items=kinds.map(kind=>pick(catalog.filter(d=>d.kind===kind&&!d.crown)));
+ const deck=pairShuffle(items.flatMap(item=>[item,item]));
+ pairTiles=[];pairRemaining=deck.length;chooseWorld('pair',pairCompleted);
+ const grid=$('pairGrid');grid.replaceChildren();grid.style.setProperty('--pair-columns',String(count));
+ for(const item of deck){
+  const el=document.createElement('button');el.className='pairTile';el.setAttribute('aria-label',dinoNames[item.kind]+', '+dinoColors[item.palette]);el.setAttribute('aria-pressed','false');
+  paintDino(el,item);const tile={el,item,key:Progress.key(item),gone:false};pairTiles.push(tile);grid.append(el);bind(el,e=>tapPair(tile,e));
+ }
+}
+function selectPair(tile,selected){
+ tile.el.classList.toggle('selected',selected);tile.el.setAttribute('aria-pressed',String(selected));
+}
+function disappearPair(tile){
+ tile.gone=true;selectPair(tile,false);tile.el.classList.add('gone');tile.el.setAttribute('aria-hidden','true');tile.el.tabIndex=-1;pairRemaining--;
+}
+function tapPair(tile,e){
+ if(game!=='pair'||albumOpen||background||tile.gone||!pairTiles.includes(tile))return;
+ const p=center(tile.el);reactDino(tile.el.querySelector('svg')||tile.el,tile.item.kind,e,tile.el);
+ if(!pairSelected||pairSelected===tile){
+  pairSelected=tile;selectPair(tile,true);burst(p.x,p.y,4,['♥','✦'],pinks);sound('pling');speak(dinoColors[tile.item.palette]+'!');return;
+ }
+ const previous=pairSelected;selectPair(previous,false);
+ if(previous.key!==tile.key){
+  // The newest choice is always active. No punishment or lock.
+  pairSelected=tile;selectPair(tile,true);burst(p.x,p.y,4,['♥','✦'],pinks);sound('pling');speak(dinoColors[tile.item.palette]+'!');return;
+ }
+ const q=center(previous.el);pairSelected=null;disappearPair(previous);disappearPair(tile);
+ burst(q.x,q.y,10);burst(p.x,p.y,10);sound('pop');
+ if(pairRemaining===0){
+  pairCompleted++;sound('win');speak(praise()+' Alle Paare!');
+  pairNextTimer=later(newPairRound,1100,'game');
+ }else speak(praise()+' Zwei gleiche Dinos!');
+}
+function hintPair(){
+ const first=pairSelected||pairTiles.find(t=>!t.gone);if(!first)return;
+ const partner=pairTiles.find(t=>!t.gone&&t!==first&&t.key===first.key);
+ for(const tile of [first,partner])if(tile){const art=tile.el.querySelector('svg')||tile.el;bounce(art)}
+}
 
 // Lifecycle: freeze timers, animation and speech when hidden.
 const hiddenAnimations=new Set();
