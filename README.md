@@ -1,6 +1,6 @@
-# Dino-Cia — v1.9.0-dev.2
+# Dino-Cia — v1.9.0 Stable
 PWA cá nhân học nghe tiếng Đức và đếm 1–10 qua bốn trò khủng long.
-Bản ứng viên này không phải bản phát hành stable.
+Phát hành từ bản dev.2 đã kiểm tra CI. Rollback source: nhánh `rollback/v1.8.1`.
 
 ## Trải nghiệm mới
 - Nở trứng: vector phẳng pastel, đếm và nở Dino; sửa kích thước một Dino.

@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'feature/v1.9.0-dev'
+      - 'release/v1.9.0'
   workflow_dispatch:
 permissions:
   contents: read
