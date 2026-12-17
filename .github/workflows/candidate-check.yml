@@ -25,5 +25,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright@1.62.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps --only-shell chromium
       - run: node tests/browser.cjs
+        env:
+          SCREENSHOTS: qa-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dino-cia-tablet-previews
+          path: qa-shots/
+          if-no-files-found: ignore
