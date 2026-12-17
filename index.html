@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#FFE4EC">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>Dino-Cia</title>
 <style>
 :root{--pink:#FFE4EC;--hot:#FF69B4;--coral:#FF8DA1;--lilac:#E0BBE4;--cream:#FFF3B0;--ink:#58275f}
@@ -48,7 +49,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 .crack.show{opacity:1}
 #hatch{width:min(80%,720px);height:95%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;position:absolute;inset:0;margin:auto}
 .hatchling{width:30%;height:49%;animation:arrive .45s cubic-bezier(.18,.9,.35,1.3) both}
-.hatchling:only-child{width:80%;height:95%}
+.hatchling.single{width:80%;height:95%}
 .shell{position:absolute;pointer-events:none;width:30%;height:30%;bottom:7%;animation:shell .65s ease-out both}
 .shell.left{left:10%;--dx:-70px;--rot:-48deg}.shell.right{right:10%;--dx:70px;--rot:48deg}
 #rexArea{position:relative;flex:1;min-height:0;width:min(78vw,58vh,540px);display:grid;place-items:center}
@@ -56,7 +57,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 #mouth{position:absolute;left:71%;top:40%;width:1px;height:1px;pointer-events:none}
 #foods{display:flex;gap:clamp(10px,4vw,28px);justify-content:center;flex:none;padding:2px}
 #foods button{width:clamp(80px,14vw,118px);height:clamp(80px,13vh,112px);border:3px solid #fff;border-radius:26px;background:#fff7fc;padding:8px}
-#feedProgress{font-size:.53em;opacity:.8;white-space:nowrap}
+#feedProgress{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:180px}
 #bubbles{position:absolute;inset:0;overflow:hidden}
 .bubble{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;border:4px solid #fff9fc;background:radial-gradient(circle at 27% 23%,#fff9fc 0 7%,transparent 8%),var(--bubble);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:clamp(38px,6.5vh,64px);font-weight:900;line-height:1;will-change:transform}
 .bubble svg{width:36%;height:34%}
@@ -69,8 +70,8 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 @keyframes shell{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),35px) rotate(var(--rot));opacity:0}}
 @media (orientation:landscape) and (max-height:650px){.goal{font-size:38px;min-height:54px;padding:3px 14px}.goal svg{width:42px;height:42px}#rexArea{width:min(56vw,67vh)}#eggButton{width:min(48vw,48vh)}nav button{height:80px}}
 @media (prefers-reduced-motion:reduce){#start{animation:none}.hatchling{animation:none}}
-#ver{position:fixed;right:calc(env(safe-area-inset-right) + 6px);bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:11px;line-height:12px;font-family:system-ui,sans-serif;color:#58275f;opacity:.45;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:9}
-#dots.many{display:grid;grid-template-columns:repeat(5,max-content)}
+#ver{position:fixed;right:calc(env(safe-area-inset-right) + 4px);bottom:calc(env(safe-area-inset-bottom) + 3px);min-width:0;min-height:0;padding:5px 8px;font-size:11px;line-height:12px;font-family:system-ui,sans-serif;color:#58275f;opacity:.6;z-index:9}
+#feedProgress.many,#dots.many{display:grid;grid-template-columns:repeat(5,max-content)}
 #hatch.many .hatchling{width:20%;height:47%}
 #album{position:fixed;inset:0;z-index:7;background:radial-gradient(ellipse at 50% 20%,#fff5f9,#ffe4ec 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
 #albumClose{width:80px;height:80px;padding:12px;background:var(--cream);border:3px solid white;border-radius:26px;flex:none}
@@ -110,6 +111,34 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  #pairGrid{gap:6px}
 }
 @media(orientation:landscape) and (max-height:520px){#pairGrid{gap:6px}.pairTile{padding:5px;border-radius:20px}}
+
+/* Four art directions: flat nursery, clay playroom, watercolor and sticker cards. */
+#eggGame{--outline:none;background:radial-gradient(ellipse at 50% 110%,#ffe4b9 0 42%,transparent 43%),linear-gradient(150deg,#fff8ebbb,#ffe1e7a0)}
+#eggGame .goal{background:#fffcf4}
+#feedGame{background:radial-gradient(ellipse at 50% 110%,#f3d9bd 0 36%,transparent 37%),linear-gradient(150deg,#fff8f1ba,#fce0e7bb)}
+#rexArt,#foods svg,.flight svg,.bubble svg{overflow:hidden}
+#foods button{background:#fffaf4;box-shadow:0 4px 0 #e9c6c0;border-radius:28px}
+#bubbleGame{background:radial-gradient(ellipse at 20% 20%,#ffcbe590,transparent 56%),radial-gradient(ellipse at 80% 65%,#c9e6f4a0,transparent 54%),linear-gradient(130deg,#fff8f7c0,#f5eafaac)}
+.bubble{color:#603c73;border:3px solid #fff9;border-bottom-color:#bca2da80;background:radial-gradient(circle at 23% 22%,#fff 0 6%,transparent 8%),radial-gradient(circle at 70% 78%,#fdf0ff90,transparent 45%),linear-gradient(145deg,#fff9,var(--bubble));box-shadow:inset 0 0 12px #fff8,0 3px 9px #b787c225;font-size:clamp(34px,6vh,60px)}
+.bubble svg{width:45%;height:37%}
+.bubble .quantity{display:flex;justify-content:center;gap:3px;height:7px}
+.bubble .quantity i{width:5px;height:5px;border-radius:50%;background:#745488;opacity:.7}
+#findCue{position:absolute;top:8px;left:8px;z-index:1;pointer-events:none;background:#fff9fc;border:2px solid #c9aadf;border-radius:18px;padding:4px 16px;font-size:42px;font-weight:900}
+#pairGame{--outline:#5e4036;background:linear-gradient(135deg,#fff1dbd0,#fce5d2b0)}
+.pairTile{background:#fff8df;border:3px solid #66463a;box-shadow:0 4px 0 #dfa99470;border-radius:24px}
+.pairTile.selected{border-color:#e66a99;background:#ffedc8}
+.pairTile.gone{box-shadow:none}
+#parent{position:fixed;inset:0;z-index:20;background:#fff7fa;display:grid;place-items:center;padding:12px;color:#58275f}
+#parentPanel{width:min(94%,560px);max-height:92%;overflow:auto;touch-action:pan-y;padding:18px;border-radius:24px;background:white;border:2px solid #efd0de;display:grid;gap:12px}
+#parentPanel *{touch-action:auto}
+#parentPanel label{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:18px}
+#parentPanel input,#parentPanel select,#parentPanel textarea{font:inherit;user-select:text;-webkit-user-select:text;max-width:100%}
+#parentPanel input[type=checkbox]{width:24px;height:24px}
+#parentPanel button{min-width:44px;min-height:48px;background:#ffe4ec;border-radius:14px;padding:8px 12px;font-weight:700}
+#parentPanel textarea{width:100%;height:80px;border:1px solid #dcb4ca;border-radius:8px;padding:8px;resize:none}
+#parentPanel h2{margin:0;font-size:24px}#parentPanel p{margin:0;font-size:13px}
+#parentPanel .actions{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-height:500px){#parentPanel{gap:7px;padding:12px}#parentPanel label{font-size:15px}}
 </style>
 </head>
 <body>
@@ -117,7 +146,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="egg" viewBox="0 0 240 280">
- <path d="M120 15C64 15 24 113 24 179c0 59 39 85 96 85s96-26 96-85C216 113 176 15 120 15Z" fill="var(--egg-main,#ff9fc6)" stroke="#b9508b" stroke-width="6"/>
+ <path d="M120 15C64 15 24 113 24 179c0 59 39 85 96 85s96-26 96-85C216 113 176 15 120 15Z" fill="var(--egg-main,#ff9fc6)" stroke="var(--outline,#b9508b)" stroke-width="6"/>
  <ellipse cx="70" cy="113" rx="17" ry="25" fill="var(--egg-spots,#ff69b4)" transform="rotate(24 70 113)"/>
  <ellipse cx="162" cy="77" rx="15" ry="20" fill="var(--egg-light,#ffe4ec)" transform="rotate(-20 162 77)"/>
  <ellipse cx="157" cy="208" rx="30" ry="17" fill="var(--egg-spots,#ff69b4)"/>
@@ -125,28 +154,43 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <g opacity="var(--egg-extra,0)" fill="var(--egg-light,#ffe4ec)"><circle cx="115" cy="113" r="8"/><circle cx="177" cy="145" r="12"/><circle cx="83" cy="170" r="7"/></g>
  <path d="M72 75Q86 48 109 40" stroke="#fff4fa" stroke-width="10" stroke-linecap="round" fill="none"/>
 </symbol>
+<symbol id="flat-baby" viewBox="0 0 300 260">
+ <path d="M92 176Q49 184 25 139Q18 193 83 209Z" fill="var(--dino-main,#ffa0a6)"/>
+ <path d="M71 112Q33 78 58 57Q81 39 111 65L120 30Q133 15 163 48Z" fill="var(--dino-accent,#e27e82)"/>
+ <ellipse cx="145" cy="187" rx="66" ry="58" fill="var(--dino-main,#ffa0a6)"/>
+ <ellipse cx="169" cy="193" rx="34" ry="39" fill="#ffd7cc"/>
+ <ellipse cx="115" cy="236" rx="30" ry="14" fill="var(--dino-accent,#e27e82)"/>
+ <ellipse cx="183" cy="236" rx="32" ry="14" fill="var(--dino-accent,#e27e82)"/>
+ <path d="M88 98Q88 32 173 30Q253 27 278 79Q303 135 241 155Q210 167 162 163Q93 153 88 98Z" fill="var(--dino-main,#ffa0a6)"/>
+ <ellipse cx="176" cy="91" rx="29" ry="34" fill="#fffdfb"/>
+ <ellipse cx="182" cy="96" rx="19" ry="24" fill="#383238"/>
+ <circle cx="190" cy="82" r="7" fill="#fffdfb"/>
+ <path d="M150 56Q165 45 179 49M240 112Q256 126 273 111" stroke="var(--dino-accent,#e27e82)" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="153" cy="133" r="10" fill="var(--dino-accent,#e27e82)"/><circle cx="170" cy="147" r="5" fill="var(--dino-accent,#e27e82)"/>
+ <path d="M167 177Q185 162 210 175Q222 187 198 193L174 198Z" fill="var(--dino-main,#ffa0a6)"/>
+ </symbol>
 <symbol id="baby" viewBox="0 0 300 260">
- <path d="M96 165Q38 180 19 126Q13 192 91 208" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
- <path d="M86 151L76 122 107 136 119 111 139 142" fill="#e0bbe4" stroke="#a84b83" stroke-width="4" stroke-linejoin="round"/>
- <ellipse cx="137" cy="181" rx="68" ry="57" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <path d="M96 165Q38 180 19 126Q13 192 91 208" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
+ <path d="M86 151L76 122 107 136 119 111 139 142" fill="#e0bbe4" stroke="var(--outline,#a84b83)" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="137" cy="181" rx="68" ry="57" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <ellipse cx="158" cy="194" rx="39" ry="36" fill="#ffe4ec"/>
- <ellipse cx="102" cy="233" rx="33" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="#a84b83" stroke-width="4"/>
- <ellipse cx="179" cy="234" rx="35" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="#a84b83" stroke-width="4"/>
- <path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="102" cy="233" rx="33" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="var(--outline,#a84b83)" stroke-width="4"/>
+ <ellipse cx="179" cy="234" rx="35" ry="15" fill="var(--dino-accent,#ff69b4)" stroke="var(--outline,#a84b83)" stroke-width="4"/>
+ <path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <ellipse cx="191" cy="80" rx="24" ry="30" fill="white"/><ellipse cx="244" cy="82" rx="19" ry="25" fill="white"/>
  <ellipse cx="198" cy="86" rx="12" ry="17" fill="#58275f"/><ellipse cx="248" cy="87" rx="10" ry="14" fill="#58275f"/>
  <circle cx="202" cy="79" r="5" fill="white"/><circle cx="251" cy="81" r="4" fill="white"/>
  <ellipse cx="163" cy="113" rx="15" ry="9" fill="var(--dino-accent,#ff69b4)"/><path d="M208 121Q226 139 247 119" stroke="#58275f" stroke-width="5" stroke-linecap="round" fill="none"/>
- <path d="M165 166Q186 150 194 166Q188 180 173 182" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5" stroke-linecap="round"/>
+ <path d="M165 166Q186 150 194 166Q188 180 173 182" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5" stroke-linecap="round"/>
 </symbol>
 <symbol id="rex" viewBox="0 0 360 300">
- <path d="M117 197Q50 212 15 150Q8 231 111 244" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
- <path d="M102 164L89 129 123 146 135 118 155 150" fill="#e0bbe4" stroke="#a84b83" stroke-width="4"/>
- <ellipse cx="160" cy="211" rx="82" ry="66" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <path d="M117 197Q50 212 15 150Q8 231 111 244" fill="#ff8daf" stroke="var(--outline,#a84b83)" stroke-width="5"/>
+ <path d="M102 164L89 129 123 146 135 118 155 150" fill="#e0bbe4" stroke="var(--outline,#a84b83)" stroke-width="4"/>
+ <ellipse cx="160" cy="211" rx="82" ry="66" fill="#ff8daf" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <ellipse cx="184" cy="218" rx="48" ry="43" fill="#ffe4ec"/>
- <ellipse cx="119" cy="275" rx="40" ry="17" fill="#ff69b4" stroke="#a84b83" stroke-width="4"/>
- <ellipse cx="209" cy="275" rx="42" ry="17" fill="#ff69b4" stroke="#a84b83" stroke-width="4"/>
- <path d="M155 156Q113 133 131 75Q147 24 220 23Q290 18 321 60Q345 91 335 128Q327 177 264 180L197 169Z" fill="#ff8daf" stroke="#a84b83" stroke-width="5"/>
+ <ellipse cx="119" cy="275" rx="40" ry="17" fill="#ff69b4" stroke="var(--outline,#a84b83)" stroke-width="4"/>
+ <ellipse cx="209" cy="275" rx="42" ry="17" fill="#ff69b4" stroke="var(--outline,#a84b83)" stroke-width="4"/>
+ <path d="M155 156Q113 133 131 75Q147 24 220 23Q290 18 321 60Q345 91 335 128Q327 177 264 180L197 169Z" fill="#ff8daf" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <ellipse cx="207" cy="75" rx="26" ry="30" fill="white"/><ellipse cx="281" cy="75" rx="23" ry="28" fill="white"/>
  <ellipse cx="215" cy="81" rx="12" ry="17" fill="#58275f"/><ellipse cx="288" cy="81" rx="11" ry="16" fill="#58275f"/>
  <circle cx="219" cy="73" r="5" fill="white"/><circle cx="292" cy="73" r="5" fill="white"/>
@@ -154,19 +198,19 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <ellipse cx="256" cy="120" rx="51" ry="34" fill="#67324f"/>
  <path d="M222 97L231 112 240 96M267 96L277 112 286 97" fill="white"/>
  <path d="M228 140Q255 121 285 140Q266 154 243 151Z" fill="#ff91b5"/>
- <path d="M188 184Q215 163 226 184Q219 201 201 203" fill="#ff8daf" stroke="#a84b83" stroke-width="5" stroke-linecap="round"/>
+ <path d="M188 184Q215 163 226 184Q219 201 201 203" fill="#ff8daf" stroke="var(--outline,#a84b83)" stroke-width="5" stroke-linecap="round"/>
 </symbol>
 <symbol id="trike" viewBox="0 0 300 260">
- <path d="M100 169Q42 178 17 145Q20 206 103 208" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
- <ellipse cx="137" cy="180" rx="82" ry="55" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <path d="M100 169Q42 178 17 145Q20 206 103 208" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
+ <ellipse cx="137" cy="180" rx="82" ry="55" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <rect x="77" y="200" width="37" height="39" rx="15" fill="var(--dino-accent,#ff69b4)"/><rect x="166" y="200" width="37" height="39" rx="15" fill="var(--dino-accent,#ff69b4)"/>
- <path d="M168 151Q107 139 110 75Q110 24 156 27Q183 4 208 27Q251 16 263 62Q293 92 250 148Z" fill="#e0bbe4" stroke="#a84b83" stroke-width="5"/>
- <path d="M172 82L155 36 190 66M232 80L253 40 251 85" fill="#fff3b0" stroke="#a84b83" stroke-width="4" stroke-linejoin="round"/>
- <ellipse cx="214" cy="128" rx="65" ry="50" fill="var(--dino-main,#ff8daf)" stroke="#a84b83" stroke-width="5"/>
+ <path d="M168 151Q107 139 110 75Q110 24 156 27Q183 4 208 27Q251 16 263 62Q293 92 250 148Z" fill="#e0bbe4" stroke="var(--outline,#a84b83)" stroke-width="5"/>
+ <path d="M172 82L155 36 190 66M232 80L253 40 251 85" fill="#fff3b0" stroke="var(--outline,#a84b83)" stroke-width="4" stroke-linejoin="round"/>
+ <ellipse cx="214" cy="128" rx="65" ry="50" fill="var(--dino-main,#ff8daf)" stroke="var(--outline,#a84b83)" stroke-width="5"/>
  <ellipse cx="185" cy="114" rx="20" ry="25" fill="white"/><ellipse cx="242" cy="114" rx="20" ry="25" fill="white"/>
  <ellipse cx="191" cy="119" rx="10" ry="14" fill="#58275f"/><ellipse cx="248" cy="119" rx="10" ry="14" fill="#58275f"/>
  <circle cx="194" cy="113" r="4" fill="white"/><circle cx="251" cy="113" r="4" fill="white"/>
- <path d="M207 145L224 119 233 148" fill="#fff3b0" stroke="#a84b83" stroke-width="4"/><path d="M235 155Q248 165 260 152" fill="none" stroke="#58275f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M207 145L224 119 233 148" fill="#fff3b0" stroke="var(--outline,#a84b83)" stroke-width="4"/><path d="M235 155Q248 165 260 152" fill="none" stroke="#58275f" stroke-width="4" stroke-linecap="round"/>
 </symbol>
 <symbol id="berry" viewBox="0 0 100 100">
  <path d="M50 24Q13 8 12 41Q14 71 50 94Q86 71 88 41Q87 8 50 24Z" fill="#ff648c" stroke="#bd456d" stroke-width="4"/>
@@ -188,7 +232,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <use href="#trike" x="22" y="31" width="58" height="58"/>
 </symbol>
 <symbol id="playIcon" viewBox="0 0 60 60"><path d="M19 10Q15 8 15 14V46Q15 52 21 49L47 33Q52 30 47 27Z" fill="#58275f"/></symbol>
-<symbol id="albumIcon" viewBox="0 0 100 100"><use href="#baby" x="0" y="0" width="79" height="85"/><rect x="43" y="46" width="51" height="44" rx="8" fill="#FFF3B0" stroke="#a84b83" stroke-width="4"/><rect x="49" y="52" width="39" height="31" rx="5" fill="#FFE4EC"/><use href="#trike" x="51" y="53" width="35" height="29"/></symbol>
+<symbol id="albumIcon" viewBox="0 0 100 100"><use href="#baby" x="0" y="0" width="79" height="85"/><rect x="43" y="46" width="51" height="44" rx="8" fill="#FFF3B0" stroke="var(--outline,#a84b83)" stroke-width="4"/><rect x="49" y="52" width="39" height="31" rx="5" fill="#FFE4EC"/><use href="#trike" x="51" y="53" width="35" height="29"/></symbol>
 <symbol id="homeIcon" viewBox="0 0 100 100"><path d="M12 47L50 12 88 47H77V86H59V60H41V86H23V47Z" fill="#FF8DA1" stroke="#58275f" stroke-width="5" stroke-linejoin="round"/></symbol>
 <symbol id="silhouette-baby" viewBox="0 0 300 260"><g fill="#a48bae" stroke="#a48bae" stroke-width="5"><path d="M96 165Q38 180 19 126Q13 192 91 208"/><path d="M86 151L76 122 107 136 119 111 139 142"/><ellipse cx="137" cy="181" rx="68" ry="57"/><ellipse cx="102" cy="233" rx="33" ry="15"/><ellipse cx="179" cy="234" rx="35" ry="15"/><path d="M147 136Q111 114 123 67Q137 16 198 24Q263 24 272 83Q288 147 222 157Z"/><path d="M165 166Q186 150 194 166Q188 180 173 182"/></g></symbol>
 <symbol id="silhouette-trike" viewBox="0 0 300 260"><g fill="#a48bae" stroke="#a48bae" stroke-width="5"><path d="M100 169Q42 178 17 145Q20 206 103 208"/><ellipse cx="137" cy="180" rx="82" ry="55"/><rect x="77" y="200" width="37" height="39" rx="15"/><rect x="166" y="200" width="37" height="39" rx="15"/><path d="M168 151Q107 139 110 75Q110 24 156 27Q183 4 208 27Q251 16 263 62Q293 92 250 148Z"/><path d="M172 82L155 36 190 66M232 80L253 40 251 85"/><ellipse cx="214" cy="128" rx="65" ry="50"/><path d="M207 145L224 119 233 148"/></g></symbol>
@@ -213,26 +257,26 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
  <circle cx="209" cy="42" r="4" fill="white"/><circle cx="261" cy="42" r="4" fill="white"/><path d="M220 72Q243 89 265 71" fill="none" stroke="#58275f" stroke-width="5" stroke-linecap="round"/>
 </symbol>
 <symbol id="ankylo" viewBox="0 0 300 260">
- <path d="M97 175Q46 155 26 181" fill="none" stroke="var(--dino-accent,#dab66a)" stroke-width="23" stroke-linecap="round"/><circle cx="25" cy="181" r="23" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
- <ellipse cx="144" cy="174" rx="98" ry="64" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
- <path d="M58 144Q133 50 228 144L212 178Q140 132 75 178Z" fill="var(--dino-accent,#dab66a)" stroke="#9e8251" stroke-width="5"/>
+ <path d="M97 175Q46 155 26 181" fill="none" stroke="var(--dino-accent,#dab66a)" stroke-width="23" stroke-linecap="round"/><circle cx="25" cy="181" r="23" fill="var(--dino-main,#f4ce80)" stroke="var(--outline,#9e8251)" stroke-width="5"/>
+ <ellipse cx="144" cy="174" rx="98" ry="64" fill="var(--dino-main,#f4ce80)" stroke="var(--outline,#9e8251)" stroke-width="5"/>
+ <path d="M58 144Q133 50 228 144L212 178Q140 132 75 178Z" fill="var(--dino-accent,#dab66a)" stroke="var(--outline,#9e8251)" stroke-width="5"/>
  <g fill="#fff3b0"><circle cx="95" cy="137" r="15"/><circle cx="132" cy="112" r="15"/><circle cx="171" cy="117" r="15"/><circle cx="202" cy="142" r="13"/></g>
- <ellipse cx="239" cy="177" rx="55" ry="46" fill="var(--dino-main,#f4ce80)" stroke="#9e8251" stroke-width="5"/>
+ <ellipse cx="239" cy="177" rx="55" ry="46" fill="var(--dino-main,#f4ce80)" stroke="var(--outline,#9e8251)" stroke-width="5"/>
  <ellipse cx="99" cy="233" rx="31" ry="16" fill="var(--dino-accent,#dab66a)"/><ellipse cx="187" cy="233" rx="34" ry="16" fill="var(--dino-accent,#dab66a)"/>
  <ellipse cx="219" cy="165" rx="20" ry="24" fill="white"/><ellipse cx="262" cy="165" rx="18" ry="23" fill="white"/><ellipse cx="224" cy="169" rx="10" ry="14" fill="#58275f"/><ellipse cx="266" cy="169" rx="9" ry="14" fill="#58275f"/>
  <path d="M227 198Q249 215 270 195" stroke="#58275f" stroke-width="5" fill="none" stroke-linecap="round"/>
 </symbol>
 <symbol id="ptero" viewBox="0 0 300 260">
- <path d="M136 125Q63 43 7 76Q51 133 81 198L136 168M164 125Q237 43 293 76Q250 133 220 198L164 168" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5" stroke-linejoin="round"/>
- <path d="M15 80L85 115 81 198M285 80L215 115 220 198" stroke="#a97779" stroke-width="4" fill="none"/>
- <ellipse cx="150" cy="170" rx="45" ry="55" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5"/>
- <path d="M116 71L136 12 185 72" fill="var(--dino-accent,#ce8274)" stroke="#a97779" stroke-width="5"/>
- <ellipse cx="150" cy="97" rx="63" ry="48" fill="var(--dino-main,#f5b39e)" stroke="#a97779" stroke-width="5"/>
+ <path d="M136 125Q63 43 7 76Q51 133 81 198L136 168M164 125Q237 43 293 76Q250 133 220 198L164 168" fill="var(--dino-main,#f5b39e)" stroke="var(--outline,#a97779)" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M15 80L85 115 81 198M285 80L215 115 220 198" stroke="var(--outline,#a97779)" stroke-width="4" fill="none"/>
+ <ellipse cx="150" cy="170" rx="45" ry="55" fill="var(--dino-main,#f5b39e)" stroke="var(--outline,#a97779)" stroke-width="5"/>
+ <path d="M116 71L136 12 185 72" fill="var(--dino-accent,#ce8274)" stroke="var(--outline,#a97779)" stroke-width="5"/>
+ <ellipse cx="150" cy="97" rx="63" ry="48" fill="var(--dino-main,#f5b39e)" stroke="var(--outline,#a97779)" stroke-width="5"/>
  <ellipse cx="125" cy="90" rx="23" ry="28" fill="white"/><ellipse cx="177" cy="90" rx="21" ry="27" fill="white"/><ellipse cx="130" cy="94" rx="11" ry="16" fill="#58275f"/><ellipse cx="181" cy="94" rx="11" ry="16" fill="#58275f"/>
  <circle cx="133" cy="87" r="5" fill="white"/><circle cx="184" cy="87" r="5" fill="white"/>
- <path d="M134 119L200 130 140 150Z" fill="#fff3b0" stroke="#a97779" stroke-width="5" stroke-linejoin="round"/><path d="M134 218L124 239M168 218L179 239" stroke="var(--dino-accent,#ce8274)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M134 119L200 130 140 150Z" fill="#fff3b0" stroke="var(--outline,#a97779)" stroke-width="5" stroke-linejoin="round"/><path d="M134 218L124 239M168 218L179 239" stroke="var(--dino-accent,#ce8274)" stroke-width="12" stroke-linecap="round"/>
 </symbol>
-<symbol id="pairIcon" viewBox="0 0 100 100"><rect x="4" y="12" width="49" height="70" rx="12" fill="#fff3b0" stroke="#a84b83" stroke-width="3"/><rect x="47" y="18" width="49" height="70" rx="12" fill="#ffe4ec" stroke="#a84b83" stroke-width="3"/><use href="#baby" x="6" y="21" width="45" height="52"/><use href="#baby" x="49" y="27" width="45" height="52"/><path d="M50 4C42-4 32 8 50 19 68 8 58-4 50 4Z" fill="#ff69b4"/></symbol>
+<symbol id="pairIcon" viewBox="0 0 100 100"><rect x="4" y="12" width="49" height="70" rx="12" fill="#fff3b0" stroke="var(--outline,#a84b83)" stroke-width="3"/><rect x="47" y="18" width="49" height="70" rx="12" fill="#ffe4ec" stroke="var(--outline,#a84b83)" stroke-width="3"/><use href="#baby" x="6" y="21" width="45" height="52"/><use href="#baby" x="49" y="27" width="45" height="52"/><path d="M50 4C42-4 32 8 50 19 68 8 58-4 50 4Z" fill="#ff69b4"/></symbol>
 </defs>
 </svg>
 <section id="welcome"><button id="start" aria-label="Spielen"><span class="halo"></span><svg viewBox="0 0 300 260"><use href="#baby"/></svg><span class="play"><svg viewBox="0 0 60 60"><use href="#playIcon"/></svg></span></button></section>
@@ -254,42 +298,65 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
    </div>
   </section>
   <section class="game" id="feedGame" hidden>
-   <div class="goal" id="feedGoal"><span id="feedTarget">1</span><span id="feedProgress">0/1</span></div>
-   <div id="rexArea"><svg id="rexArt" viewBox="0 0 360 300"><use href="#rex"/><g id="jaw" opacity="0"><ellipse cx="256" cy="120" rx="54" ry="37" fill="#ff8daf"/><path d="M224 124Q256 144 287 123" fill="none" stroke="#58275f" stroke-width="6" stroke-linecap="round"/></g></svg><span id="mouth"></span></div>
+   <div class="goal" id="feedGoal"><span id="feedTarget">1</span><span id="feedProgress"></span></div>
+   <div id="rexArea"><svg id="rexArt" viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" width="1200" height="600"/></svg><span id="mouth"></span></div>
    <div id="foods">
-    <button data-food="berry" aria-label="Erdbeere"><svg viewBox="0 0 100 100"><use href="#berry"/></svg></button>
-    <button data-food="melon" aria-label="Wassermelone"><svg viewBox="0 0 100 100"><use href="#melon"/></svg></button>
-    <button data-food="donut" aria-label="Donut"><svg viewBox="0 0 100 100"><use href="#donut"/></svg></button>
+    <button data-food="berry" aria-label="Erdbeere"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-300" width="1200" height="600"/></svg></button>
+    <button data-food="melon" aria-label="Wassermelone"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-600" width="1200" height="600"/></svg></button>
+    <button data-food="donut" aria-label="Donut"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-900" width="1200" height="600"/></svg></button>
    </div>
   </section>
-  <section class="game" id="bubbleGame" hidden><div id="bubbles"></div></section>
+  <section class="game" id="bubbleGame" hidden><div id="bubbles"></div><span id="findCue" hidden aria-hidden="true"></span></section>
   <section class="game" id="pairGame" hidden aria-label="Dino-Paare"><div id="pairGrid"></div></section>
  </div>
 </main>
 <section id="album" hidden aria-label="Dino-Album"><div id="albumControls"><button id="albumClose" aria-label="Zurück"><svg viewBox="0 0 100 100"><use href="#homeIcon"/></svg></button><button id="albumPrev" aria-label="Erste Seite"><svg viewBox="0 0 100 100"><path d="M66 20L35 50 66 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="albumNext" aria-label="Zweite Seite"><svg viewBox="0 0 100 100"><path d="M34 20L65 50 34 80" fill="none" stroke="#58275f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="albumGrid"></div></section>
-<div id="ver" aria-hidden="true"></div>
+<button id="ver" aria-label="Elternbereich: drei Sekunden halten"></button>
+<section id="parent" hidden role="dialog" aria-modal="true" aria-label="Elternbereich"><div id="parentPanel">
+ <h2>Elternbereich</h2><p>Dino-Cia · Einstellungen und Sicherung</p>
+ <label>Zahlenbereich<select id="maxSetting"><option value="3">1–3</option><option value="5">1–5</option><option value="10">1–10</option></select></label>
+ <label>Deutsche Stimme<input id="voiceSetting" type="checkbox"></label>
+ <label>Effekte <input id="volumeSetting" type="range" min="0" max="100" step="5"></label>
+ <label>Zahlen finden<input id="quizSetting" type="checkbox"></label>
+ <div class="actions"><button id="exportProgress">Sicherung anzeigen</button><button id="importProgress">Importieren</button><button id="resetProgress">Zurücksetzen</button></div>
+ <textarea id="backupText" aria-label="Sicherungscode" placeholder="Sicherungscode hier kopieren oder einfügen"></textarea>
+ <p id="parentStatus" role="status"></p><button id="parentClose">Fertig</button>
+ </div></section>
 <div id="fx" aria-hidden="true"></div>
 <audio id="silent" loop preload="auto" playsinline aria-hidden="true"></audio>
 <script>
 'use strict';
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.9.0-dev';
 const $=id=>document.getElementById(id);
 $('ver').textContent='v'+APP_VERSION;
 const all=s=>Array.from(document.querySelectorAll(s));
 const words=['','Eins','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun','Zehn'];
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const SFX_VOLUME=.9; // Âm lượng tổng hiệu ứng, chỉnh tại đây.
+const SFX_VOLUME=.5; // Default; persisted separately from progress.
+const Settings=(()=>{
+ const key='dinocia.settings.v1',defaults={max:5,voice:true,volume:SFX_VOLUME,quiz:false};
+ function clean(raw){return {max:[3,5,10].includes(raw?.max)?raw.max:defaults.max,voice:typeof raw?.voice==='boolean'?raw.voice:true,volume:Number.isFinite(raw?.volume)?Math.min(1,Math.max(0,raw.volume)):SFX_VOLUME,quiz:raw?.quiz===true}}
+ let data;try{data=clean(JSON.parse(localStorage.getItem(key)))}catch(e){data={...defaults}}
+ function save(patch){Object.assign(data,clean({...data,...patch}));try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){return false}}
+ return {data,save};
+})();
+const countLimit=g=>Math.min(Settings.data.max,Progress.data[g].max);
+const atlasSprite=(x,y)=>`<svg viewBox="0 0 300 300" style="overflow:hidden" aria-hidden="true"><image href="assets/dino-world.webp" x="${-300*x}" y="${-300*y}" width="1200" height="600"/></svg>`;
+const foodColumns={berry:1,melon:2,donut:3},foodNames={berry:'Erdbeere',melon:'Wassermelone',donut:'Donut'};
+const isSingle=e=>e.button===0&&e.isPrimary!==false;
+let lastEggTap=-Infinity,lastFeedTap=-Infinity;
+function countReady(g){const now=Date.now(),last=g==='egg'?lastEggTap:lastFeedTap;if(now-last<450)return false;if(g==='egg')lastEggTap=now;else lastFeedTap=now;return true}
 const svg=(id,view='0 0 300 260')=>`<svg viewBox="${view}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 // Chặn cuộn, zoom và menu hệ thống trong vùng web app.
-const block=e=>{if(e.cancelable)e.preventDefault()};
+const block=e=>{if(e.target?.closest?.('#parentPanel'))return;if(e.cancelable)e.preventDefault()};
 for(const type of ['touchmove','gesturestart','gesturechange','gestureend','contextmenu'])document.addEventListener(type,block,{passive:false});
 let lastTouch=0;
-document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouch<300)block(e);lastTouch=now},{passive:false});
+document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouch<300&&!e.target?.closest?.('#parentPanel'))block(e);lastTouch=now},{passive:false});
 function bind(el,fn,start=false){
  // Safari chỉ cấp transient activation cho touch pointerup; game dùng pointerdown.
- el.addEventListener(start?'pointerup':'pointerdown',e=>{if(e.button!==0)return;fn(e)});
+ el.addEventListener(start?'pointerup':'pointerdown',e=>{if(!isSingle(e))return;fn(e)});
  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();fn(e)}});
 }
 
@@ -307,7 +374,8 @@ let ctx=null,master=null,noise=null,started=false;
 const synth=window.speechSynthesis;
 let voices=[],cachedVoice=null,currentSpeech=null,speechTimer=0;
 function germanVoice(){
- const de=voices.filter(v=>v.lang.replace('_','-').toLowerCase()==='de-de');
+ const normalized=v=>(v.lang||'').replace('_','-').toLowerCase();
+ const exact=voices.filter(v=>normalized(v)==='de-de'),de=exact.length?exact:voices.filter(v=>/^de(?:-|$)/.test(normalized(v)));
  const score=v=>(/anna|helena/i.test(v.name)?100:0)+(/enhanced|premium|erweitert/i.test(v.name)?20:0)+(v.localService?10:0);
  const preferred=de.filter(v=>/anna|helena|female|weiblich/i.test(v.name)).sort((a,b)=>score(b)-score(a));
  return preferred[0]||de[0]||null;
@@ -317,7 +385,7 @@ refreshVoices();try{if(synth)synth.addEventListener('voiceschanged',refreshVoice
 // TTS chỉ là phản hồi: lượt mới thay thế câu cũ, tuyệt đối không khóa game.
 function speak(text,pitch=1.15){
  try{
-  if(background||!synth||!window.SpeechSynthesisUtterance)return;
+  if(!Settings.data.voice||background||!synth||!window.SpeechSynthesisUtterance)return;
   const waiting=!!speechTimer;cancelLater(speechTimer);speechTimer=0;
   currentSpeech=null;
   const active=synth.speaking||synth.pending;
@@ -337,7 +405,7 @@ function resumeAudio(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!ctx&&AC){
-   ctx=new AC();master=ctx.createGain();master.gain.value=SFX_VOLUME;
+   ctx=new AC();master=ctx.createGain();master.gain.value=Settings.data.volume;
    const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-18;compressor.ratio.value=6;compressor.attack.value=.003;compressor.release.value=.2;
    master.connect(compressor);compressor.connect(ctx.destination);
    noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.22),ctx.sampleRate);
@@ -368,20 +436,20 @@ function tone(f,to,d,amp=.24,type='sine',delay=0){
  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);trackSound(o,[g]);o.start(t);o.stop(t+d+.015);
 }
 function crackle(freq,d=.075,delay=0){
- if(!ctx||ctx.state!=='running'||!noise)return;reserveSound(3);const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);trackSound(s,[f,g]);s.start(t);s.stop(t+d);
+ if(!ctx||ctx.state!=='running'||!noise)return;reserveSound(3);const t=ctx.currentTime+delay,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);trackSound(s,[f,g]);s.start(t);s.stop(t+d);
 }
 function sound(name){
  const e=epoch,overlay=albumOpen,audioEpoch=soundEpoch;
- const play=()=>{if(e!==epoch||overlay!==albumOpen||audioEpoch!==soundEpoch||background||!ctx||ctx.state!=='running')return;try{
-  if(name==='pop')tone(520,115,.13,.8,'sine');
+ const play=()=>{if(!Settings.data.volume||e!==epoch||overlay!==albumOpen||audioEpoch!==soundEpoch||background||!ctx||ctx.state!=='running')return;try{
+  if(name==='pop')tone(520,115,.13,.45,'sine');
   if(name==='crack'){crackle(1700);tone(180,90,.09,.43,'triangle')}
   if(name==='chew'){for(let i=0;i<3;i++){crackle(650+i*220,.065,i*.085);tone(210,110,.07,.34,'triangle',i*.085)}}
-  if(name==='roar'){const p=rand(.8,1.3);tone(135*p,230*p,.16,.60,'triangle');tone(230*p,85*p,.28,.55,'triangle',.15)}
+  if(name==='roar'){const p=rand(.8,1.3);tone(135*p,230*p,.16,.33,'triangle');tone(230*p,85*p,.28,.30,'triangle',.15)}
   if(name==='win')[523,659,784,1047].forEach((f,i)=>tone(f,f,.19,.36,'sine',i*.105));
   if(name==='pling')tone(900,1250,.12,.13,'sine');
   if(name==='burp'){tone(145,75,.22,.38,'triangle');crackle(230,.12)}
   if(name==='gold')[523,784,1047,1319,1568].forEach((f,i)=>tone(f,f,.23,.32,'sine',i*.13));
-  if(name==='party')[523,659,784,659,784,1047,784,1047,1319,1047,1568].forEach((f,i)=>tone(f,f,.24,.31,'sine',i*.24));
+  if(name==='party')[523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.24,.31,'sine',i*.24));
  }catch(e){}};
  try{if(!ctx)return;if(ctx.state==='running')play();else if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().then(play).catch(()=>{})}catch(e){}
 }
@@ -431,20 +499,25 @@ const Progress=(()=>{
  const blank=()=>({version:schema,album:[],egg:{completed:0,max:5},feed:{completed:0,max:5},numbers:Array.from({length:10},()=>({hits:0,misses:0,wrong:0,quick:0,found:0,assisted:0,unanswered:0}))});
  const integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000?x:0;
  const key=d=>d.kind+':'+d.palette+':'+Number(d.crown);
- function load(){const d=blank();try{const raw=JSON.parse(localStorage.getItem(KEY));if(!raw||raw.version!==schema)return d;
+ function sanitize(raw){const d=blank();if(!raw||raw.version!==schema)return d;
  for(const g of ['egg','feed']){d[g].completed=integer(raw[g]?.completed);d[g].max=limit(d[g].completed)}
  if(Array.isArray(raw.album)){const unique=new Map();for(const a of raw.album)if(a&&['baby','trike','stego','brachio','ankylo','ptero'].includes(a.kind)&&Number.isInteger(a.palette)&&a.palette>=0&&a.palette<8&&typeof a.crown==='boolean')unique.set(key(a),{kind:a.kind,palette:a.palette,crown:a.crown});d.album=[...unique.values()].slice(0,24)}
  if(Array.isArray(raw.numbers))for(let i=0;i<10;i++)for(const k of ['hits','misses','wrong','quick','found','assisted','unanswered'])d.numbers[i][k]=integer(raw.numbers[i]?.[k]);
- }catch(e){}return d}
+ return d}
+ function load(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)))}catch(e){return blank()}}
  const data=load();let pending=0,dirty=false;
- function save(){cancelLater(pending);pending=0;if(!dirty)return;try{localStorage.setItem(KEY,JSON.stringify(data));dirty=false}catch(e){}}
+ function save(){cancelLater(pending);pending=0;if(!dirty)return true;try{localStorage.setItem(KEY,JSON.stringify(data));dirty=false;return true}catch(e){return false}}
  function changed(){dirty=true;cancelLater(pending);pending=later(save,500,'storage')}
  function collect(d){if(data.album.length>=24||data.album.some(x=>key(x)===key(d)))return false;data.album.push(d);changed();return true}
  function complete(g){const old=data[g].max;data[g].completed++;data[g].max=limit(data[g].completed);changed();return old!==data[g].max}
  function record(n,k){const item=data.numbers[n-1];if(item&&Object.prototype.hasOwnProperty.call(item,k)){item[k]++;changed()}}
  function weight(n){const s=data.numbers[n-1];return 1+2*Math.min(1,(s.wrong+s.assisted+s.unanswered)/(3+s.found+s.quick*2))}
  window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
- return {data,collect,complete,record,weight,key,save};
+ function validBackup(raw){return raw?.version===schema&&Array.isArray(raw.album)&&raw.album.length<=24&&raw.egg&&Number.isSafeInteger(raw.egg.completed)&&raw.egg.completed>=0&&raw.egg.completed<=1000000000&&raw.feed&&Number.isSafeInteger(raw.feed.completed)&&raw.feed.completed>=0&&raw.feed.completed<=1000000000&&Array.isArray(raw.numbers)&&raw.numbers.length===10&&raw.numbers.every(n=>n&&Object.keys(blank().numbers[0]).every(k=>Number.isSafeInteger(n[k])&&n[k]>=0&&n[k]<=1000000000))&&raw.album.every(a=>a&&['baby','trike','stego','brachio','ankylo','ptero'].includes(a.kind)&&Number.isInteger(a.palette)&&a.palette>=0&&a.palette<8&&typeof a.crown==='boolean')}
+ function replace(raw){Object.assign(data,sanitize(raw));changed();return save()}
+ function restore(raw){if(!validBackup(raw))return false;return replace(raw)}
+ function reset(){return replace(blank())}
+ return {data,collect,complete,record,weight,key,save,validBackup,restore,reset};
 })();
 function unlockEffect(p){sound('win');burst(p.x,p.y,12,['★','✦'],['#FFD66B','#FFF3B0'])}
 
@@ -464,7 +537,7 @@ function idleHint(){
   // Không ghi đè transform định vị của bong bóng.
   const b=balls.find(b=>b.y>=0&&b.y+b.size<=$('bubbles').clientHeight);
   if(b){const art=b.el.querySelector('svg');if(art)bounce(art)}
-  speak('Platz die Blasen!');
+  speak('Tippe auf die Blasen!');
  }
  if(game==='pair'){hintPair();speak('Finde zwei gleiche Dinos!')}
  if(idleCount<2)idleTimer=later(idleHint,8000);
@@ -478,9 +551,8 @@ function armGameHints(){
  },180000);
 }
 document.addEventListener('pointerdown',e=>{
- if(!started||e.button!==0||albumOpen||background)return;
+ if(!started||!isSingle(e)||albumOpen||background)return;
  resetIdle();
- if(!e.target.closest('button')&&!(game==='egg'&&e.target.closest('#eggArea')&&$('eggButton').hidden)){burst(e.clientX,e.clientY,Math.floor(rand(3,5)),['♥','✦','★'],pinks);sound('pling')}
 },{capture:true});
 document.addEventListener('keydown',e=>{if(started&&!albumOpen&&(e.key==='Enter'||e.key===' ')&&!e.repeat)resetIdle()},{capture:true});
 const initialized={egg:false,feed:false,bubble:false,pair:false};
@@ -489,13 +561,13 @@ function switchGame(next){
  if(game==='egg'&&eggCount>=eggTarget)eggResetPending=true;
  if(game==='feed'&&feedCount>=feedTarget)feedResetPending=true;
  for(const el of all('#app *')){const a=animations.get(el);if(a)a.cancel()}
- epoch++;cancelScope('game');cancelScope('album');idleTimer=0;clearFindTimers();findTarget=0;
+ epoch++;cancelScope('game');cancelScope('album');idleTimer=0;clearFindTimers();findTarget=0;$('findCue').hidden=true;
  cancelAnimationFrame(raf);raf=0;prev=0;stopSpeech();stopSounds();clearSparks();clearFlights();feedResetTimer=0;clearFeedRewards();$('fx').replaceChildren();all('#hatch .shell').forEach(el=>el.remove());
  game=next;for(const name of ['egg','feed','bubble','pair'])$(name+'Game').hidden=name!==next;
  all('nav button[data-game]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===next)));
  if(next==='egg'){if(!initialized.egg||eggResetPending)newEgg()}
  if(next==='feed'){if(!initialized.feed||feedResetPending)newFeed()}
- if(next==='bubble'){popTimes=[];normalPops=0;if(!initialized.bubble||ballWidth!==$('bubbles').clientWidth)startBubbles();else{prev=0;raf=requestAnimationFrame(loop)}}
+ if(next==='bubble'){popTimes=[];normalPops=0;if(!initialized.bubble)startBubbles();else{if(ballWidth!==$('bubbles').clientWidth||ballHeight!==$('bubbles').clientHeight)resizeBubbles();prev=0;raf=requestAnimationFrame(loop)}}
  if(next==='pair'&&(!initialized.pair||pairRemaining===0))newPairRound();
  initialized[next]=true;applyWorld();armGameHints();
 }
@@ -509,9 +581,8 @@ const eggPalettes=[
  ['#e0bbe4','#c69bda','#f7e5ff',1],
  ['#fff3b0','#f2d879','#fff9de',1]
 ];
-const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f678ad'],['#c5a3e5','#a78bcf'],['#83cfa9','#65b790'],['#91c6e9','#76b2dc'],['#f4ce80','#dab66a'],['#f5b39e','#ce8274']];
+const dinoPalettes=[['#ff8daf','#ff69b4'],['#ffafd0','#eb79b4'],['#ff9aa9','#f678ad'],['#c5a3e5','#a78bcf'],['#83cfa9','#65b790'],['#91c6e9','#76b2dc'],['#f8db6c','#d6ae42'],['#f4ad70','#cf824e']];
 const dinoKinds=['baby','trike','stego','brachio','ankylo','ptero'];
-const dinoNames={baby:'Rosa',trike:'Lila',stego:'Minty',brachio:'Balu',ankylo:'Sunny',ptero:'Peach'};
 const dinoColors=['rosa','rosa','rosa','lila','grün','blau','gelb','orange'];
 // Preserve all nine legacy keys; 15 additional reachable variants.
 const catalog=(()=>{const a=[];for(const kind of ['baby','trike'])for(let palette=0;palette<3;palette++)a.push({kind,palette,crown:false});for(let palette=0;palette<3;palette++)a.push({kind:'baby',palette,crown:true});for(const [kind,colors] of [['stego',[4,3,6,0]],['brachio',[5,4,0,3]],['ankylo',[6,5,4,7]],['ptero',[7,3,5]]])for(const palette of colors)a.push({kind,palette,crown:false});return a})();
@@ -525,7 +596,7 @@ function applyWorld(){ $('stage').setAttribute('data-world',gameWorlds[game]) }
 function chooseWorld(g,round){gameWorlds[g]=worlds[Math.floor(round/2)%worlds.length];if(game===g)applyWorld()}
 
 function newEgg(){
- eggResetPending=false;initialized.egg=true;eggTarget=eggRound%Progress.data.egg.max+1;goldEgg=(eggRound+1)%5===0;
+ eggResetPending=false;initialized.egg=true;eggTarget=eggRound%countLimit('egg')+1;goldEgg=(eggRound+1)%5===0;
  eggPalette=goldEgg?['#ffd66b','#e8a82d','#fff3b0',1]:eggPalettes[eggRound%eggPalettes.length];eggRound++;chooseWorld('egg',eggRound-1);
  eggCount=0;$('dots').classList.toggle('many',eggTarget>5);$('hatch').classList.toggle('many',eggTarget>6);$('eggTarget').textContent=eggTarget;$('eggButton').hidden=false;$('hatch').hidden=true;$('hatch').replaceChildren();
  for(const [i,key] of ['--egg-main','--egg-spots','--egg-light','--egg-extra'].entries())$('eggButton').style.setProperty(key,eggPalette[i]);
@@ -534,34 +605,35 @@ function newEgg(){
 }
 function hitEgg(){
  if(game!=='egg'||albumOpen||background||eggCount>=eggTarget)return;
+ if(!countReady('egg')){bounce($('eggButton'));return}
  eggCount++;bounce($('eggButton'));sound('crack');all('.crack')[eggCount-1].classList.add('show');$('dots').children[eggCount-1].classList.add('done');const p=center($('eggButton'));burst(p.x,p.y);
  if(eggCount<eggTarget){speak(words[eggCount]+'!');return}
  $('eggButton').hidden=true;$('hatch').hidden=false;
  let newDino=false;
  for(let i=0;i<eggTarget;i++){
-  const d=document.createElement('div');d.className='hatchling';
-  const item=chooseDino(goldEgg&&i===0);paintDino(d,item);d.dataset.kind=item.kind;d.dataset.palette=String(item.palette);if(Progress.collect(item))newDino=true;
+  const d=document.createElement('div');d.className='hatchling';if(eggTarget===1)d.classList.add('single');
+  const item=chooseDino(goldEgg&&i===0);paintDino(d,item,false,true);d.dataset.kind=item.kind;d.dataset.palette=String(item.palette);if(Progress.collect(item))newDino=true;
   d.style.animationDelay=i*35+'ms';$('hatch').append(d);
  }
  for(const side of ['left','right']){
-  const d=document.createElement('div');d.className='shell '+side;d.innerHTML='<svg viewBox="0 0 120 100"><path d="M6 15L28 34 47 12 67 34 91 10 114 22Q111 92 60 92Q9 92 6 15Z" fill="'+eggPalette[0]+'" stroke="#b9508b" stroke-width="4"/></svg>';
+  const d=document.createElement('div');d.className='shell '+side;d.innerHTML='<svg viewBox="0 0 120 100"><path d="M6 15L28 34 47 12 67 34 91 10 114 22Q111 92 60 92Q9 92 6 15Z" fill="'+eggPalette[0]+'" stroke="var(--outline,#b9508b)" stroke-width="4"/></svg>';
   $('hatch').append(d);later(()=>d.remove(),700);
  }
- const unlocked=Progress.complete('egg');sound('roar');burst(p.x,p.y,15);if(newDino)burst(p.x,p.y,9,['★','✦'],['#FFD66B','#FFF3B0']);later(()=>{sound(goldEgg?'gold':'win');if(unlocked)unlockEffect(p)},280);
+ const unlocked=Progress.complete('egg');sound('roar');burst(p.x,p.y,10);if(newDino)burst(p.x,p.y,6,['★','✦'],['#FFD66B','#FFF3B0']);later(()=>{sound(goldEgg?'gold':'win');if(unlocked)unlockEffect(p)},280);
  speak(words[eggCount]+'! '+praise()+' '+(eggTarget===1?'Ein Dino!':words[eggTarget]+' Dinos!'));
  later(newEgg,2500);
 }
 bind($('eggButton'),hitEgg);
 // Trong 2,5 giây nở trứng, mọi chạm vùng trứng đều chơi cùng Dino con.
 $('eggArea').addEventListener('pointerdown',e=>{
- if(game!=='egg'||albumOpen||background||!$('eggButton').hidden||e.target.closest('button')||e.button!==0)return;
+ if(game!=='egg'||albumOpen||background||!$('eggButton').hidden||e.target.closest('button')||!isSingle(e))return;
  const dinos=all('#hatch .hatchling');const d=e.target.closest('.hatchling')||pick(dinos);if(d){reactDino(d.querySelector('svg')||d,d.dataset.kind,e,d);if(d.dataset.palette)speak(dinoColors[Number(d.dataset.palette)]+'!')}
  burst(e.clientX,e.clientY,4,['♥','✦','★'],pinks);sound('pling');
 });
 
-// Album uses the nine reachable variants: six normal and three crowned babies.
-function paintDino(el,item,silhouette=false){
- const palette=dinoPalettes[item.palette];el.style.setProperty('--dino-main',palette[0]);el.style.setProperty('--dino-accent',palette[1]);el.innerHTML=svg(silhouette&&['baby','trike'].includes(item.kind)?'silhouette-'+item.kind:item.kind);if(silhouette&&!['baby','trike'].includes(item.kind))el.classList.add('newSilhouette');
+// Album: stable keys for all 24 variants; art style does not change stored identity.
+function paintDino(el,item,silhouette=false,flat=false){
+ const palette=dinoPalettes[item.palette];el.style.setProperty('--dino-main',palette[0]);el.style.setProperty('--dino-accent',palette[1]);el.innerHTML=svg(silhouette&&['baby','trike'].includes(item.kind)?'silhouette-'+item.kind:flat&&item.kind==='baby'?'flat-baby':item.kind);if(silhouette&&!['baby','trike'].includes(item.kind))el.classList.add('newSilhouette');
  if(item.crown)el.innerHTML=el.innerHTML.replace('</svg>','<g transform="translate(166 3)"><path d="M0 5L14 17 26 0 38 17 52 5 46 32H6Z" fill="'+(silhouette?'#a48bae':'#ffd66b')+'" stroke="'+(silhouette?'#a48bae':'#b78528')+'" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="22" r="4" fill="'+(silhouette?'#a48bae':'#ff69b4')+'"/></g></svg>');
 }
 const albumAnimations=new Set(),pausedAnimations=new Set();let albumPage=0;
@@ -576,28 +648,54 @@ function renderAlbum(){
  cancelAlbumArt();const grid=$('albumGrid');grid.replaceChildren();
  const acquired=new Set(Progress.data.album.map(Progress.key));
  for(const item of catalog.slice(albumPage*12,albumPage*12+12)){
-  const found=acquired.has(Progress.key(item)),b=document.createElement('button');b.className='albumTile'+(found?'':' silhouette');b.setAttribute('aria-label',found?dinoNames[item.kind]:'Überraschung');paintDino(b,item,!found);grid.append(b);
-  bind(b,e=>{if(background||!albumOpen)return;const p=center(b),art=b.querySelector('svg')||b;const old=animations.get(art);if(old)albumAnimations.delete(old);const a=reactDino(art,item.kind,e,b);if(a){albumAnimations.add(a);a.onfinish=()=>albumAnimations.delete(a)}burst(p.x,p.y,found?8:4,['♥','✦','★'],pinks);sound('pling');if(found)speak('Hallo! Ich bin '+dinoNames[item.kind]+'. Ich bin '+dinoColors[item.palette]+'!')});
+  const found=acquired.has(Progress.key(item)),b=document.createElement('button');b.className='albumTile'+(found?'':' silhouette');b.setAttribute('aria-label',found?'Dino, '+dinoColors[item.palette]:'Überraschung');paintDino(b,item,!found);grid.append(b);
+  bind(b,e=>{if(background||!albumOpen)return;const p=center(b),art=b.querySelector('svg')||b;const old=animations.get(art);if(old)albumAnimations.delete(old);const a=reactDino(art,item.kind,e,b);if(a){albumAnimations.add(a);a.onfinish=()=>albumAnimations.delete(a)}burst(p.x,p.y,found?8:4,['♥','✦','★'],pinks);sound('pling');if(found)speak('Hallo! Ich bin ein Dino. Ich bin '+dinoColors[item.palette]+'!');else speak('Überraschung!')});
  }
  $('albumPrev').setAttribute('aria-current',String(albumPage===0));$('albumNext').setAttribute('aria-current',String(albumPage===1));
 }
 bind($('albumPrev'),()=>{if(albumOpen&&!background){albumPage=0;renderAlbum();sound('pling')}});
 bind($('albumNext'),()=>{if(albumOpen&&!background){albumPage=1;renderAlbum();sound('pling')}});
 
-function openAlbum(){
+let parentOpen=false,parentDirty=false;
+function openAlbum(parentUI=false){
  if(!started||albumOpen||background)return;stopSpeech();stopSounds();clearSparks();clearFlights();
- albumOpen=true;albumOpenedAt=Date.now();pauseGameTimers();cancelAnimationFrame(raf);raf=0;prev=0;
+ albumOpen=true;parentOpen=parentUI===true;albumOpenedAt=Date.now();pauseGameTimers();cancelAnimationFrame(raf);raf=0;prev=0;
  for(const el of all('#app *')){const a=animations.get(el);if(a&&a.playState==='running'){a.pause();pausedAnimations.add(a)}}
- $('app').classList.add('albumPaused');$('app').inert=true;$('album').hidden=false;renderAlbum();
+ $('app').classList.add('albumPaused');$('app').inert=true;if(parentOpen){$('parent').hidden=false;renderParent()}else{$('album').hidden=false;renderAlbum()}
 }
 function closeAlbum(){
- if(!albumOpen||background)return;stopSpeech();stopSounds();clearSparks();cancelScope('album');for(const a of albumAnimations)a.cancel();albumAnimations.clear();$('albumGrid').replaceChildren();$('album').hidden=true;$('app').classList.remove('albumPaused');$('app').inert=false;
+ if(!albumOpen||background)return;stopSpeech();stopSounds();clearSparks();cancelScope('album');for(const a of albumAnimations)a.cancel();albumAnimations.clear();$('albumGrid').replaceChildren();$('album').hidden=true;$('parent').hidden=true;parentOpen=false;$('app').classList.remove('albumPaused');$('app').inert=false;
  const elapsed=Date.now()-albumOpenedAt;popTimes=popTimes.map(t=>t+elapsed);if(findTarget)findStarted+=elapsed;
  albumOpen=false;for(const a of pausedAnimations){try{a.play()}catch(e){}}pausedAnimations.clear();resumeGameTimers();
- if(game==='bubble'&&!background){if(ballWidth!==$('bubbles').clientWidth){layoutBubbles();for(const b of balls.slice())if(b.lane>=lanes)removeBall(b);else placeBall(b);if(findTarget)ensureTarget()}prev=0;raf=requestAnimationFrame(loop)}
+ if(game==='bubble'&&!background){if(ballWidth!==$('bubbles').clientWidth||ballHeight!==$('bubbles').clientHeight)resizeBubbles();prev=0;raf=requestAnimationFrame(loop)}
 }
-bind($('albumOpen'),openAlbum);bind($('albumClose'),closeAlbum);
-$('album').addEventListener('pointerdown',e=>{if(e.button===0&&!e.target.closest('#albumGrid')&&!e.target.closest('button'))closeAlbum()});
+bind($('albumOpen'),()=>openAlbum());bind($('albumClose'),closeAlbum);
+function renderParent(){
+ $('maxSetting').value=String(Settings.data.max);$('voiceSetting').checked=Settings.data.voice;$('volumeSetting').value=String(Math.round(Settings.data.volume*100));$('quizSetting').checked=Settings.data.quiz;$('backupText').value='';$('parentStatus').textContent='';
+}
+function changeSetting(patch){if(!parentOpen)return;if(patch.max!==undefined||patch.quiz!==undefined)parentDirty=true;const ok=Settings.save(patch);if(master)master.gain.value=Settings.data.volume;if(!Settings.data.voice)stopSpeech();if(!Settings.data.volume)stopSounds();$('parentStatus').textContent=ok?'Gespeichert.':'Nur für diese Sitzung gespeichert.'}
+$('maxSetting').addEventListener('change',()=>changeSetting({max:Number($('maxSetting').value)}));
+$('voiceSetting').addEventListener('change',()=>changeSetting({voice:$('voiceSetting').checked}));
+$('volumeSetting').addEventListener('change',()=>changeSetting({volume:Number($('volumeSetting').value)/100}));
+$('quizSetting').addEventListener('change',()=>changeSetting({quiz:$('quizSetting').checked}));
+$('exportProgress').addEventListener('click',()=>{if(!parentOpen)return;Progress.save();$('backupText').value=JSON.stringify(Progress.data);$('backupText').focus();$('backupText').select();$('parentStatus').textContent='Code kopieren und sicher aufbewahren.'});
+$('importProgress').addEventListener('click',()=>{if(!parentOpen)return;try{const raw=JSON.parse($('backupText').value);if(!Progress.validBackup(raw))throw Error('invalid');if(!window.confirm('Vorhandenen Fortschritt durch die Sicherung ersetzen?'))return;const ok=Progress.restore(raw);parentDirty=true;$('parentStatus').textContent=ok?'Sicherung wiederhergestellt.':'Nur für diese Sitzung wiederhergestellt.'}catch(e){$('parentStatus').textContent='Ungültiger Sicherungscode. Fortschritt unverändert.'}});
+$('resetProgress').addEventListener('click',()=>{if(!parentOpen||!window.confirm('Album und gesamten Fortschritt wirklich löschen?'))return;const ok=Progress.reset();parentDirty=true;$('parentStatus').textContent=ok?'Fortschritt zurückgesetzt.':'Nur für diese Sitzung zurückgesetzt.'});
+$('parentClose').addEventListener('click',()=>{if(!parentOpen)return;const restart=parentDirty;parentDirty=false;closeAlbum();if(restart)restartRounds()});
+let parentHold=0,holdX=0,holdY=0;
+function cancelParentHold(){if(parentHold)clearTimeout(parentHold);parentHold=0}
+$('ver').addEventListener('pointerdown',e=>{if(!isSingle(e)||!started||albumOpen||background)return;cancelParentHold();holdX=e.clientX;holdY=e.clientY;parentHold=setTimeout(()=>{parentHold=0;if(started&&!albumOpen&&!background)openAlbum(true)},3000)});
+$('ver').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey&&started&&!albumOpen&&!background)openAlbum(true)});
+$('ver').addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-holdX,e.clientY-holdY)>16)cancelParentHold()});
+for(const event of ['pointerup','pointercancel'])document.addEventListener(event,cancelParentHold);
+$('ver').addEventListener('pointerleave',cancelParentHold);
+function restartRounds(){
+ epoch++;cancelScope('game');stopSpeech();stopSounds();clearSparks();clearFlights();clearFeedRewards();clearFindTimers();findTarget=0;$('findCue').hidden=true;
+ stopBubbles();sequence=[];pairCompleted=0;pairSelected=null;pairRemaining=0;normalPops=0;eggRound=Progress.data.egg.completed;feedRound=feedCompleted=Progress.data.feed.completed;lastEggTap=lastFeedTap=-Infinity;
+ for(const g of Object.keys(initialized))initialized[g]=false;
+ if(game==='egg')newEgg();else if(game==='feed')newFeed();else if(game==='pair')newPairRound();else startBubbles();
+ initialized[game]=true;applyWorld();armGameHints();
+}
 
 // Game 2: mọi món đều tính; mục tiêu mở rộng theo lượt hoàn thành.
 let feedResetPending=false,feedTarget=1,feedCount=0,feedRound=Progress.data.feed.completed,feedCompleted=Progress.data.feed.completed,feedResetTimer=0;
@@ -606,18 +704,18 @@ function clearFeedRewards(){for(const id of feedRewardTimers)cancelLater(id);fee
 function feedRewardLater(fn,ms){const id=later(()=>{feedRewardTimers.delete(id);fn()},ms);feedRewardTimers.add(id)}
 function newFeed(){
  feedResetPending=false;initialized.feed=true;cancelLater(feedResetTimer);feedResetTimer=0;clearFeedRewards();
- feedTarget=feedRound%Progress.data.feed.max+1;feedRound++;chooseWorld('feed',feedRound-1);feedCount=0;
- $('feedTarget').textContent=feedTarget;$('feedProgress').textContent='0/'+feedTarget;
+ feedTarget=feedRound%countLimit('feed')+1;feedRound++;chooseWorld('feed',feedRound-1);feedCount=0;
+ $('feedTarget').textContent=feedTarget;$('feedProgress').classList.toggle('many',feedTarget>5);$('feedProgress').replaceChildren();for(let i=0;i<feedTarget;i++){const dot=document.createElement('span');dot.className='dot';$('feedProgress').append(dot)}
 }
 
 function mouthPoint(){
- const a=$('rexArt'),m=a.getScreenCTM();if(!m)return center($('mouth'));const p=a.createSVGPoint();p.x=256;p.y=120;const q=p.matrixTransform(m);return {x:q.x,y:q.y}
+ const a=$('rexArt'),m=a.getScreenCTM();if(!m)return center($('mouth'));const p=a.createSVGPoint();p.x=213;p.y=114;const q=p.matrixTransform(m);return {x:q.x,y:q.y}
 }
 const flights=new Set();
 function clearFlights(){for(const d of flights){const a=animations.get(d);if(a)a.cancel();d.remove()}flights.clear()}
 function flyFood(button,kind){
  if(flights.size>=3)return;
- const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=svg(kind,'0 0 100 100');$('fx').append(d);flights.add(d);
+ const from=center(button),to=mouthPoint(),d=document.createElement('div');d.className='flight';d.innerHTML=atlasSprite(foodColumns[kind],0);$('fx').append(d);flights.add(d);
  const point=(p,s=1)=>`translate3d(${p.x-32}px,${p.y-32}px,0) scale(${s})`;
  motion(d,[{transform:point(from),opacity:1},{transform:point(to,.25),opacity:.65}],210);later(()=>{d.remove();flights.delete(d)},215);
 }
@@ -625,7 +723,7 @@ function dance(duration){
  motion($('rexArt'),[{transform:'rotate(0)'},{transform:'translateY(-14px) rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'translateY(-10px) rotate(-5deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],duration);
 }
 function foodReaction(kind){
- sound('chew');bounce($('rexArt'));motion($('jaw'),[{opacity:0},{opacity:1},{opacity:0},{opacity:1},{opacity:0}],320);
+ sound('chew');bounce($('rexArt'));
  const p=mouthPoint();burst(p.x,p.y,6);
  if(kind==='melon')burst(p.x,p.y,5,['●'],['#58275f']);
  if(kind==='donut')sound('burp');
@@ -633,73 +731,76 @@ function foodReaction(kind){
 }
 function finishFeed(kind){
  feedCompleted++;const reward=feedCompleted%3===0,unlocked=Progress.complete('feed');
- const p=mouthPoint();dance(reward?4000:900);sound(reward?'party':'win');burst(p.x,p.y,18);if(unlocked)unlockEffect(p);
- if(reward){for(const ms of [900,1800,2700,3400])feedRewardLater(()=>{const q=mouthPoint();burst(q.x,q.y,18)},ms)}
- speak(words[feedCount]+'! '+(kind==='berry'?'Mmmh! ':'')+praise()+' Lecker! Dankeschön!');
+ const p=mouthPoint();dance(reward?4000:900);sound(reward?'party':'win');burst(p.x,p.y,12);if(unlocked)unlockEffect(p);
+ if(reward){for(const ms of [900,1800,2700,3400])feedRewardLater(()=>{const q=mouthPoint();burst(q.x,q.y,8)},ms)}
+ speak(words[feedCount]+'! '+foodNames[kind]+'! '+praise()+' Lecker!');
  feedResetTimer=later(newFeed,reward?4000:2500);
 }
 function feed(button){
  if(game!=='feed'||albumOpen||background)return;
+ if(!countReady('feed')){bounce(button);return}
  // Nếu bé muốn ăn tiếp trong màn thưởng, bắt đầu lượt mới ngay, không bỏ chạm.
  if(feedCount>=feedTarget)newFeed();
  const kind=button.dataset.food;bounce(button);feedCount++;
- $('feedProgress').textContent=feedCount+'/'+feedTarget;flyFood(button,kind);
+ $('feedProgress').children[feedCount-1].classList.add('done');flyFood(button,kind);
  foodReaction(kind);
  if(feedCount===feedTarget)finishFeed(kind);
- else speak(words[feedCount]+'!'+(kind==='berry'?' Mmmh!':''));
+ else speak(words[feedCount]+'! '+foodNames[kind]+'!');
 }
 
 all('#foods button').forEach(b=>bind(b,()=>feed(b)));
 
 // Game 3: all ten numbers first, then weighted extras (at most three copies each).
-let balls=[],raf=0,prev=0,spawnClock=0,sequence=[],lanes=6,ballSize=100,ballWidth=0;
+let balls=[],raf=0,prev=0,spawnClock=0,sequence=[],lanes=6,ballSize=100,ballWidth=0,ballHeight=0;
 let popped=0,goldPending=false,popTimes=[],normalPops=0;
 let findTarget=0,findStarted=0,findRepeats=0,findWrong=0,findDeadline=0,findQuestionTimer=0,findPulseTimer=0,findRetryTimer=0;
 const numbers=Array.from({length:10},(_,i)=>i+1);
+const activeNumbers=()=>numbers.slice(0,Settings.data.max);
 function weightedPick(list){let r=Math.random()*list.reduce((s,n)=>s+Progress.weight(n),0);for(const n of list){r-=Progress.weight(n);if(r<0)return n}return list[list.length-1]}
-function refillNumbers(){const pool=numbers.slice(),bag=[];while(pool.length){const n=weightedPick(pool);bag.push(n);pool.splice(pool.indexOf(n),1)}const extra=[];for(const n of numbers)for(let i=0;i<2;i++)if(Math.random()<(Progress.weight(n)-1)/2)extra.push(n);while(extra.length)bag.push(extra.splice(Math.floor(Math.random()*extra.length),1)[0]);sequence=bag}
+function refillNumbers(){const pool=activeNumbers(),bag=[];while(pool.length){const n=weightedPick(pool);bag.push(n);pool.splice(pool.indexOf(n),1)}const extra=[];for(const n of activeNumbers())for(let i=0;i<2;i++)if(Math.random()<(Progress.weight(n)-1)/2)extra.push(n);while(extra.length)bag.push(extra.splice(Math.floor(Math.random()*extra.length),1)[0]);sequence=bag}
 function nextNumber(){if(!sequence.length)refillNumbers();return sequence.shift()}
-function layoutBubbles(){const w=ballWidth=$('bubbles').clientWidth;lanes=Math.min(6,Math.max(1,Math.floor(w/90)));ballSize=Math.max(80,Math.min(142,Math.floor(w/lanes)-10))}
+function layoutBubbles(){const w=ballWidth=$('bubbles').clientWidth;ballHeight=$('bubbles').clientHeight;lanes=Math.min(Settings.data.max===10?6:4,Math.max(1,Math.floor(w/100)));ballSize=Math.max(80,Math.min(154,Math.floor(w/lanes)-10))}
+function resizeBubbles(){
+ const previousHeight=ballHeight||$('bubbles').clientHeight;layoutBubbles();lanes=Math.max(lanes,balls.length);ballSize=Math.max(80,Math.min(154,Math.floor(ballWidth/lanes)-10));const scale=ballHeight/Math.max(1,previousHeight);
+ balls.forEach((b,i)=>{b.lane=i;b.size=b.golden?Math.max(ballSize+2,Math.min(Math.round(ballSize*1.17),Math.floor(ballWidth/lanes)-2)):ballSize;b.el.style.setProperty('--size',b.size+'px');b.y=Math.max(-b.size,Math.min(ballHeight,b.y*scale));if(findTarget&&b.n===findTarget)b.y=Math.max(0,Math.min(b.y,visibleY(b.size)));placeBall(b)})
+}
 function placeBall(b){const x=(b.lane+.5)*ballWidth/lanes-b.size/2;b.el.style.transform=`translate3d(${x}px,${b.y}px,0)`}
 function visibleY(size){return Math.max(0,$('bubbles').clientHeight-size-4)}
-function updateBallNumber(b,n){b.n=n;b.el.setAttribute('aria-label',(b.golden?'Super Blase, ':'')+words[n]);b.el.querySelector('span').textContent=n}
 function spawn(y,forced=0){
  if(balls.length>=lanes)return;const free=Array.from({length:lanes},(_,i)=>i).filter(i=>!balls.some(b=>b.lane===i));if(!free.length)return;
  const golden=goldPending;goldPending=false;const size=golden?Math.max(ballSize+2,Math.min(Math.round(ballSize*1.17),Math.floor(ballWidth/lanes)-2)):ballSize;
- const n=forced||(findTarget?weightedPick(numbers.filter(x=>x!==findTarget)):nextNumber()),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',size+'px');el.style.setProperty('--bubble',golden?'#ffd66b':pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',(golden?'Super Blase, ':'')+words[n]);el.innerHTML=`<span>${n}</span>${svg(pick(dinoKinds))}`;
- const b={el,lane:pick(free),y:forced?Math.min(Math.max(0,y),visibleY(size)):y,speed:rand(46,72),n,size,golden};balls.push(b);$('bubbles').append(el);placeBall(b);bind(el,()=>tapBall(b));return b
+ const n=forced||(findTarget?weightedPick(activeNumbers().filter(x=>x!==findTarget)):nextNumber()),el=document.createElement('button');el.className='bubble';el.style.setProperty('--size',size+'px');el.style.setProperty('--bubble',golden?'#ffd66b':pick(['#ffb4d7','#e0bbe4','#fff3b0']));el.setAttribute('aria-label',(golden?'Super Blase, ':'')+words[n]);el.innerHTML=`<span>${n}</span>${atlasSprite(Math.floor(rand(0,4)),1)}${n<=5?'<span class=quantity>'+'<i></i>'.repeat(n)+'</span>':''}`;
+ const b={el,lane:pick(free),y:forced?Math.min(Math.max(0,y),visibleY(size)):y,speed:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?rand(12,20):rand(28,48),n,size,golden};balls.push(b);$('bubbles').append(el);placeBall(b);bind(el,()=>tapBall(b));return b
 }
 function removeBall(b,wasPopped=false){if(b.golden&&!wasPopped)goldPending=true;b.el.remove();balls=balls.filter(x=>x!==b)}
 function registerPop(b){const p=center(b.el);removeBall(b,true);popped++;if(popped%12===0)chooseWorld('bubble',Math.floor(popped/6));if(popped%10===0)goldPending=true;const now=Date.now();popTimes=popTimes.filter(t=>now-t<=5000);popTimes.push(now);const wow=popTimes.length>=3;if(wow)popTimes=[];Progress.record(b.n,'hits');return {p,wow}}
 function question(){return 'Wo ist die '+words[findTarget]+'?'}
 function clearFindTimers(){cancelLater(findQuestionTimer);cancelLater(findPulseTimer);cancelLater(findRetryTimer);cancelLater(findDeadline);findQuestionTimer=findPulseTimer=findRetryTimer=findDeadline=0}
-function targetBall(){return balls.find(b=>b.n===findTarget)}
+function targetBall(){return balls.find(b=>b.n===findTarget&&b.y>=0&&b.y+b.size<=ballHeight)||balls.find(b=>b.n===findTarget)}
 function ensureTarget(){
- if(!findTarget)return;let b=targetBall();
- if(b)for(const other of balls)if(other!==b&&other.n===findTarget)updateBallNumber(other,weightedPick(numbers.filter(n=>n!==findTarget)));
- if(!b){if(balls.length>=lanes)removeBall(balls[balls.length-1]);b=spawn(visibleY(ballSize),findTarget)}
- if(b&&(b.y<0||b.y+b.size>$('bubbles').clientHeight)){b.y=visibleY(b.size);placeBall(b)}
+ if(!findTarget||targetBall())return;
+ if(balls.length<lanes)spawn(visibleY(ballSize),findTarget);
 }
-function endFind(missed=false){if(!findTarget)return;if(missed)Progress.record(findTarget,'unanswered');clearFindTimers();findTarget=0;findRepeats=0;normalPops=0;resetIdle()}
+function endFind(missed=false){if(!findTarget)return;if(missed)Progress.record(findTarget,'unanswered');clearFindTimers();findTarget=0;$('findCue').hidden=true;findRepeats=0;normalPops=0;resetIdle()}
 function pulseTarget(){const b=targetBall();if(b){const art=b.el.querySelector('svg');if(art)motion(art,[{transform:'scale(1)',opacity:1},{transform:'scale(1.18)',opacity:.55},{transform:'scale(1)',opacity:1},{transform:'scale(1.18)',opacity:.55},{transform:'scale(1)',opacity:1}],1600)}}
 function demonstrateFind(){if(!findTarget)return;const n=findTarget;Progress.record(n,'assisted');const b=targetBall();if(b){const p=center(b.el);burst(p.x,p.y,12);pulseTarget()}speak('Das ist die '+words[n]+'!');endFind()}
 function repeatQuestion(){findQuestionTimer=0;if(!findTarget)return;if(findRepeats>=3){demonstrateFind();return}findRepeats++;speak(question());findQuestionTimer=later(repeatQuestion,8000,'game')}
-function startFind(prefix=''){cancelLater(idleTimer);idleTimer=0;findTarget=weightedPick(numbers);findStarted=Date.now();findRepeats=0;findWrong=0;ensureTarget();speak(prefix+question());findQuestionTimer=later(repeatQuestion,8000,'game');findPulseTimer=later(pulseTarget,5000,'game');findDeadline=later(demonstrateFind,32000,'game')}
+function startFind(prefix=''){cancelLater(idleTimer);idleTimer=0;const visible=balls.filter(b=>b.y>=0&&b.y+b.size<=$('bubbles').clientHeight);if(!visible.length){normalPops=0;if(prefix)speak(prefix.trim());resetIdle();return}findTarget=weightedPick([...new Set(visible.map(b=>b.n))]);$('findCue').textContent=findTarget;$('findCue').hidden=false;findStarted=Date.now();findRepeats=0;findWrong=0;ensureTarget();speak(prefix+question());findQuestionTimer=later(repeatQuestion,8000,'game');findPulseTimer=later(pulseTarget,5000,'game');findDeadline=later(demonstrateFind,32000,'game')}
 
 function tapBall(b){
  if(game!=='bubble'||albumOpen||background||!balls.includes(b))return;const n=b.n;
  if(findTarget){
-  if(n!==findTarget){Progress.record(findTarget,'wrong');const art=b.el.querySelector('svg');if(art)bounce(art);const p=center(b.el);burst(p.x,p.y,4,['♥','✦'],pinks);sound('pling');findWrong++;cancelLater(findRetryTimer);if(findWrong>=3){demonstrateFind();return}speak('Das ist die '+words[n]+'.');if(findWrong>=2)pulseTarget();findRetryTimer=later(()=>{findRetryTimer=0;if(findTarget)speak(question())},1500,'game');return}
+  if(n!==findTarget){const {p}=registerPop(b);sound('pop');burst(p.x,p.y,5);speak(words[n]+'!');findWrong++;cancelLater(findRetryTimer);if(findWrong>=3){demonstrateFind();return}if(findWrong>=2)pulseTarget();spawn(visibleY(ballSize));return}
   const quick=Date.now()-findStarted<=5000,{p,wow}=registerPop(b);Progress.record(n,'found');if(quick&&findWrong===0)Progress.record(n,'quick');sound('pop');sound('win');burst(p.x,p.y,20);if(b.golden)sound('gold');speak(praise()+' Das ist die '+words[n]+'!'+(wow?' Wow!':''));endFind();spawn(visibleY(ballSize));return
  }
  const {p,wow}=registerPop(b);normalPops++;sound('pop');burst(p.x,p.y,b.golden?24:12);if(b.golden)sound('gold');
- if(normalPops>=12)startFind(words[n]+'!'+(wow?' Wow!':'')+' ');else speak(words[n]+'!'+(wow?' Wow!':''),b.golden?1.27:1.15);
+ if(Settings.data.quiz&&normalPops>=16)startFind(words[n]+'!'+(wow?' Wow!':'')+' ');else speak(words[n]+'!'+(wow?' Wow!':''),b.golden?1.27:1.15);
  spawn(visibleY(ballSize))
 }
-function loop(t){if(game!=='bubble'||albumOpen||background)return;const dt=prev?Math.min((t-prev)/1000,.05):0;prev=t;spawnClock+=dt;for(const b of balls.slice()){b.y-=b.speed*dt;if(findTarget&&b.n===findTarget&&b.y<0){b.y=visibleY(b.size);placeBall(b)}else if(b.y< -b.size-8){Progress.record(b.n,'misses');removeBall(b)}else placeBall(b)}if(findTarget)ensureTarget();if(spawnClock>.62){spawnClock=0;spawn($('bubbles').clientHeight+6)}raf=requestAnimationFrame(loop)}
+function loop(t){if(game!=='bubble'||albumOpen||background)return;const dt=prev?Math.min((t-prev)/1000,.05):0;prev=t;spawnClock+=dt;for(const b of balls.slice()){if(findTarget&&b===targetBall()){placeBall(b);continue}b.y-=b.speed*dt;if(b.y< -b.size-8){Progress.record(b.n,'misses');removeBall(b)}else placeBall(b)}if(findTarget)ensureTarget();if(spawnClock>1.15){spawnClock=0;spawn($('bubbles').clientHeight+6)}raf=requestAnimationFrame(loop)}
 function stopBubbles(){cancelAnimationFrame(raf);raf=0;prev=0;spawnClock=0;if(balls.some(b=>b.golden))goldPending=true;balls=[];$('bubbles').replaceChildren()}
-function startBubbles(){stopBubbles();layoutBubbles();const h=$('bubbles').clientHeight;if(findTarget)ensureTarget();for(let i=0;i<Math.min(4,lanes);i++)spawn(h*(.16+i*.18));if(!albumOpen&&!background)raf=requestAnimationFrame(loop)}
-window.addEventListener('resize',()=>{if(started&&game==='bubble'&&!albumOpen&&!background)startBubbles()});
+function startBubbles(){stopBubbles();layoutBubbles();const h=$('bubbles').clientHeight;if(findTarget)ensureTarget();for(let i=0;i<Math.min(3,lanes);i++)spawn(h*(.16+i*.18));if(!albumOpen&&!background)raf=requestAnimationFrame(loop)}
+window.addEventListener('resize',()=>{if(started&&game==='bubble'&&!albumOpen&&!background)resizeBubbles()});
 
 // Game 4: open matching, no time pressure, no input delay.
 // Different species in each round make the task approachable for toddlers.
@@ -708,14 +809,14 @@ let pairTiles=[],pairSelected=null,pairRemaining=0,pairCompleted=0,pairNextTimer
 function pairShuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function newPairRound(){
  cancelLater(pairNextTimer);pairNextTimer=0;pairSelected=null;
- const count=pairCompleted>=6?4:pairCompleted>=3?3:2;
+ const count=Math.min(Settings.data.max===3?2:Settings.data.max===5?3:4,pairCompleted>=6?4:pairCompleted>=3?3:2);
  const kinds=pairShuffle(dinoKinds.slice()).slice(0,count);
  const items=kinds.map(kind=>pick(catalog.filter(d=>d.kind===kind&&!d.crown)));
  const deck=pairShuffle(items.flatMap(item=>[item,item]));
  pairTiles=[];pairRemaining=deck.length;chooseWorld('pair',pairCompleted);
  const grid=$('pairGrid');grid.replaceChildren();grid.style.setProperty('--pair-columns',String(count));
  for(const item of deck){
-  const el=document.createElement('button');el.className='pairTile';el.setAttribute('aria-label',dinoNames[item.kind]+', '+dinoColors[item.palette]);el.setAttribute('aria-pressed','false');
+  const el=document.createElement('button');el.className='pairTile';el.setAttribute('aria-label','Dino, '+dinoColors[item.palette]);el.setAttribute('aria-pressed','false');
   paintDino(el,item);const tile={el,item,key:Progress.key(item),gone:false};pairTiles.push(tile);grid.append(el);bind(el,e=>tapPair(tile,e));
  }
 }
@@ -739,9 +840,9 @@ function tapPair(tile,e){
  const q=center(previous.el);pairSelected=null;disappearPair(previous);disappearPair(tile);
  burst(q.x,q.y,10);burst(p.x,p.y,10);sound('pop');
  if(pairRemaining===0){
-  pairCompleted++;sound('win');speak(praise()+' Alle Paare!');
+  pairCompleted++;sound('win');speak(praise()+' Alle Paare gefunden!');
   pairNextTimer=later(newPairRound,1100,'game');
- }else speak(praise()+' Zwei gleiche Dinos!');
+ }else speak(praise()+' Zwei Dinos in '+dinoColors[tile.item.palette]+'!');
 }
 function hintPair(){
  const first=pairSelected||pairTiles.find(t=>!t.gone);if(!first)return;
@@ -754,11 +855,11 @@ const hiddenAnimations=new Set();
 function setBackground(hidden){
  if(background===hidden)return;
  background=hidden;
- if(hidden){hiddenAt=Date.now();Progress.save();stopSpeech();stopSounds();clearSparks();clearFlights();cancelAnimationFrame(raf);raf=0;prev=0;try{$('silent').pause();if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})}catch(e){}
+ if(hidden){cancelParentHold();hiddenAt=Date.now();Progress.save();stopSpeech();stopSounds();clearSparks();clearFlights();cancelAnimationFrame(raf);raf=0;prev=0;try{$('silent').pause();if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})}catch(e){}
   for(const el of all('#app *, #album *')){const a=animations.get(el);if(a&&a.playState==='running'){a.pause();hiddenAnimations.add(a)}}$('app').classList.add('backgroundPaused');reconcileTimers();
  }else{const elapsed=Date.now()-hiddenAt;if(!albumOpen){popTimes=popTimes.map(t=>t+elapsed);if(findTarget)findStarted+=elapsed}
   for(const a of hiddenAnimations){try{a.play()}catch(e){}}hiddenAnimations.clear();$('app').classList.remove('backgroundPaused');reconcileTimers();
-  if(started&&game==='bubble'&&!albumOpen){if(ballWidth!==$('bubbles').clientWidth)startBubbles();else{prev=0;raf=requestAnimationFrame(loop)}}
+  if(started&&game==='bubble'&&!albumOpen){if(ballWidth!==$('bubbles').clientWidth||ballHeight!==$('bubbles').clientHeight)resizeBubbles();prev=0;raf=requestAnimationFrame(loop)}
  }
 }
 document.addEventListener('visibilitychange',()=>setBackground(document.hidden));
