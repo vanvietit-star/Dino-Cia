@@ -22,7 +22,7 @@ async function request(path,mode='cors'){let result;handlers.fetch({request:{met
  online=false;
  assert.equal(await (await request('./?v=1','navigate')).text(),scope+'index.html');
  for(const name of ['manifest.json','icon-192.png','icon-512.png','assets/dino-world.webp'])assert.equal(await (await request(name+'?v=1')).text(),scope+name);
- const cache=stores.get('dino-cia-v1.9.0-dev');cache.delete(scope+'assets/dino-world.webp');const miss=await request('assets/dino-world.webp');assert.equal(miss.status,503);assert.equal(miss.headers.get('Content-Type'),'text/plain');
+ const cache=stores.get(src.match(/const CACHE='([^']+)'/)[1]);cache.delete(scope+'assets/dino-world.webp');const miss=await request('assets/dino-world.webp');assert.equal(miss.status,503);assert.equal(miss.headers.get('Content-Type'),'text/plain');
  assert.equal(await request('unrelated.png'),undefined);
  console.log('PASS: service worker install/core cache, version cleanup, query normalization, offline cache hit and safe miss');
 })().catch(err=>{console.error(err);process.exitCode=1});

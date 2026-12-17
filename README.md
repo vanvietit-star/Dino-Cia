@@ -1,4 +1,4 @@
-# Dino-Cia — v1.9.0-dev
+# Dino-Cia — v1.9.0-dev.2
 PWA cá nhân học nghe tiếng Đức và đếm 1–10 qua bốn trò khủng long.
 Bản ứng viên này không phải bản phát hành stable.
 

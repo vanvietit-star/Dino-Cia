@@ -29,10 +29,10 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#eggTarget').textContent(),'5');
   for(let i=0;i<5;i++){await page.locator('#eggButton').tap();if(i<4)await page.waitForTimeout(470)}
   assert.equal(await page.locator('#hatch .hatchling').count(),5);
-  await snapshot('egg-portrait');console.log('PASS: egg taps and migrated difficulty');
+  await page.waitForTimeout(650);await snapshot('egg-portrait');console.log('PASS: egg taps and migrated difficulty');
   await page.locator('[data-game=feed]').tap();await snapshot('feed-portrait');
   assert.equal(await page.locator('#feedTarget').textContent(),'5');
-  assert.equal(await page.locator('#rexArt image').getAttribute('href'),'assets/dino-world.webp');
+  assert.equal(await page.locator('#rexArt image').getAttribute('href'),'assets/dino-world.webp');assert.equal(await page.locator('#rexArt image').getAttribute('clip-path'),'url(#atlasCellClip)');
   await page.locator('[data-food=berry]').tap();assert.equal(await page.locator('#feedProgress .done').count(),1);
   await page.locator('[data-game=bubble]').tap();
   assert(await page.locator('.bubble').count()>0);await snapshot('bubble-portrait');
@@ -54,6 +54,9 @@ const server=http.createServer((req,res)=>{
   await page.locator('#backupText').fill('bad json');await page.locator('#importProgress').click();assert.match(await page.locator('#parentStatus').textContent(),/Ungültiger/);
   await page.locator('#parentClose').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('dinocia.settings.v1')).max),3);
   assert((await page.evaluate(()=>JSON.parse(localStorage.getItem('dinocia.v1')).album.length))>=1);
+  // One-dinosaur size is stable while shell pieces are still in the hatch container.
+  await page.locator('[data-game=egg]').tap();
+  await page.evaluate(()=>{eggRound=0;newEgg()});await page.locator('#eggButton').tap();await page.waitForTimeout(500);assert.equal(await page.locator('.hatchling.single').count(),1);await snapshot('egg-single-portrait')
   // All art assets cached, then reload true offline and access a query-string asset.
   assert(await page.evaluate(async()=>!!(await caches.match(new URL('assets/dino-world.webp',location.href)))));
   await context.setOffline(true);

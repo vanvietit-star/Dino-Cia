@@ -119,8 +119,8 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 #rexArt,#foods svg,.flight svg,.bubble svg{overflow:hidden}
 #foods button{background:#fffaf4;box-shadow:0 4px 0 #e9c6c0;border-radius:28px}
 #bubbleGame{background:radial-gradient(ellipse at 20% 20%,#ffcbe590,transparent 56%),radial-gradient(ellipse at 80% 65%,#c9e6f4a0,transparent 54%),linear-gradient(130deg,#fff8f7c0,#f5eafaac)}
-.bubble{color:#603c73;border:3px solid #fff9;border-bottom-color:#bca2da80;background:radial-gradient(circle at 23% 22%,#fff 0 6%,transparent 8%),radial-gradient(circle at 70% 78%,#fdf0ff90,transparent 45%),linear-gradient(145deg,#fff9,var(--bubble));box-shadow:inset 0 0 12px #fff8,0 3px 9px #b787c225;font-size:clamp(34px,6vh,60px)}
-.bubble svg{width:45%;height:37%}
+.bubble{color:#603c73;border:3px solid #fff9;border-bottom-color:#bca2da80;background:radial-gradient(circle at 23% 22%,#fff 0 6%,transparent 8%),radial-gradient(circle at 70% 78%,#fdf0ff90,transparent 45%),linear-gradient(145deg,#fff9,var(--bubble));box-shadow:inset 0 0 12px #fff8,0 3px 9px #b787c225;font-size:clamp(26px,calc(var(--size)*.32),50px)}
+.bubble svg{width:63%;height:50%}
 .bubble .quantity{display:flex;justify-content:center;gap:3px;height:7px}
 .bubble .quantity i{width:5px;height:5px;border-radius:50%;background:#745488;opacity:.7}
 #findCue{position:absolute;top:8px;left:8px;z-index:1;pointer-events:none;background:#fff9fc;border:2px solid #c9aadf;border-radius:18px;padding:4px 16px;font-size:42px;font-weight:900}
@@ -142,9 +142,10 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 </style>
 </head>
 <body>
-<!-- Thư viện hình: tất cả là vector nội tuyến, không tải tài nguyên ngoài. -->
+<!-- Thư viện vector nội tuyến và atlas WebP nội bộ (offline). -->
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
+<clipPath id="atlasCellClip" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="300" height="300"/></clipPath>
 <symbol id="egg" viewBox="0 0 240 280">
  <path d="M120 15C64 15 24 113 24 179c0 59 39 85 96 85s96-26 96-85C216 113 176 15 120 15Z" fill="var(--egg-main,#ff9fc6)" stroke="var(--outline,#b9508b)" stroke-width="6"/>
  <ellipse cx="70" cy="113" rx="17" ry="25" fill="var(--egg-spots,#ff69b4)" transform="rotate(24 70 113)"/>
@@ -299,11 +300,11 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
   </section>
   <section class="game" id="feedGame" hidden>
    <div class="goal" id="feedGoal"><span id="feedTarget">1</span><span id="feedProgress"></span></div>
-   <div id="rexArea"><svg id="rexArt" viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" width="1200" height="600"/></svg><span id="mouth"></span></div>
+   <div id="rexArea"><svg id="rexArt" viewBox="0 0 300 300" style="overflow:hidden"><image clip-path="url(#atlasCellClip)" href="assets/dino-world.webp" width="1200" height="600"/></svg><span id="mouth"></span></div>
    <div id="foods">
-    <button data-food="berry" aria-label="Erdbeere"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-300" width="1200" height="600"/></svg></button>
-    <button data-food="melon" aria-label="Wassermelone"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-600" width="1200" height="600"/></svg></button>
-    <button data-food="donut" aria-label="Donut"><svg viewBox="0 0 300 300" style="overflow:hidden"><image href="assets/dino-world.webp" x="-900" width="1200" height="600"/></svg></button>
+    <button data-food="berry" aria-label="Erdbeere"><svg viewBox="0 0 300 300" style="overflow:hidden"><image clip-path="url(#atlasCellClip)" href="assets/dino-world.webp" x="-300" width="1200" height="600"/></svg></button>
+    <button data-food="melon" aria-label="Wassermelone"><svg viewBox="0 0 300 300" style="overflow:hidden"><image clip-path="url(#atlasCellClip)" href="assets/dino-world.webp" x="-600" width="1200" height="600"/></svg></button>
+    <button data-food="donut" aria-label="Donut"><svg viewBox="0 0 300 300" style="overflow:hidden"><image clip-path="url(#atlasCellClip)" href="assets/dino-world.webp" x="-900" width="1200" height="600"/></svg></button>
    </div>
   </section>
   <section class="game" id="bubbleGame" hidden><div id="bubbles"></div><span id="findCue" hidden aria-hidden="true"></span></section>
@@ -326,7 +327,7 @@ nav button[aria-pressed="true"]{background:var(--cream);border-color:var(--hot)}
 <audio id="silent" loop preload="auto" playsinline aria-hidden="true"></audio>
 <script>
 'use strict';
-const APP_VERSION='1.9.0-dev';
+const APP_VERSION='1.9.0-dev.2';
 const $=id=>document.getElementById(id);
 $('ver').textContent='v'+APP_VERSION;
 const all=s=>Array.from(document.querySelectorAll(s));
@@ -342,7 +343,7 @@ const Settings=(()=>{
  return {data,save};
 })();
 const countLimit=g=>Math.min(Settings.data.max,Progress.data[g].max);
-const atlasSprite=(x,y)=>`<svg viewBox="0 0 300 300" style="overflow:hidden" aria-hidden="true"><image href="assets/dino-world.webp" x="${-300*x}" y="${-300*y}" width="1200" height="600"/></svg>`;
+const atlasSprite=(x,y)=>`<svg viewBox="0 0 300 300" style="overflow:hidden" aria-hidden="true"><image clip-path="url(#atlasCellClip)" href="assets/dino-world.webp" x="${-300*x}" y="${-300*y}" width="1200" height="600"/></svg>`;
 const foodColumns={berry:1,melon:2,donut:3},foodNames={berry:'Erdbeere',melon:'Wassermelone',donut:'Donut'};
 const isSingle=e=>e.button===0&&e.isPrimary!==false;
 let lastEggTap=-Infinity,lastFeedTap=-Infinity;
